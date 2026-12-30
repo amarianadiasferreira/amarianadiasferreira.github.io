@@ -23,3 +23,4 @@ Publicado via GitHub Pages: [amarianadiasferreira.github.io](https://amarianadia
 * **E-mail:** amarianadiasferreira@gmail.com
 * **LinkedIn:** [linkedin.com/in/amarianadiasferreira](https://linkedin.com/in/amarianadiasferreira)
 * **Localização:** Porto Alegre, RS, Brasil
+* Os dados de contato exibidos neste repositório e no portfólio destinam-se exclusivamente a fins profissionais e processos seletivos, nos termos da LGPD (Lei nº 13.709/2018).
