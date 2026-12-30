@@ -35,21 +35,27 @@
       --line-light: rgba(17, 16, 14, 0.14);
       --line-dark: rgba(247, 245, 242, 0.18);
 
-      /* Opções de script (deixe apenas uma descomentada para testar) */
-      --font-script: 'Pinyon Script', 'Brush Script MT', cursive;
+     /* Fonte principal dos títulos */
+      --font-script: 'Instrument Serif', Georgia, serif;
+      /* --font-script: 'Pinyon Script', 'Brush Script MT', cursive; */
       /* --font-script: 'MonteCarlo', 'Brush Script MT', cursive; */
       /* --font-script: 'Luxurious Script', 'Brush Script MT', cursive; */
+      /* --font-script: 'Petit Formal Script', 'Brush Script MT', cursive; */
 
       --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-contact: 'Chivo', -apple-system, BlinkMacSystemFont, sans-serif;
       /* Etiquetas e índices em Instrument Serif */
       --font-mono: 'Instrument Serif', Georgia, serif;
     }
-    .script-pinyon { font-family: 'Pinyon Script', cursive !important; }
-    .script-montecarlo { font-family: 'MonteCarlo', cursive !important; }
-    .script-luxurious { font-family: 'Luxurious Script', cursive !important; }
-    .script-petit { font-family: 'Petit Formal Script', cursive !important; }
 
+    .script-title {
+      font-family: 'Instrument Serif', Georgia, serif !important;
+      font-style: italic !important;
+      font-weight: 400 !important;
+      font-size: clamp(3.6rem, 6.5vw, 6rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
 
     * {
       box-sizing: border-box;
