@@ -1574,17 +1574,34 @@
       max-width: 500px;
       margin-bottom: 28px;
     }
-    /* ===== TESTE: DETALHES EM ROSA (#FFBAE1) ===== */
-    /* Barra de progresso no topo */
-    .scroll-progress {
-      background: var(--nars-accent);
+    /* ===== ROSA ESCURO UNIFICADO (TOPO, SOBRE E REPERTÓRIO) ===== */
+    :root {
+      --rose-dark: #B03A66;
     }
 
-    /* 01 · Sobre (bolinha + texto) e títulos dos 3 quadros */
-    .about .eyebrow,
-    .about-cell .mono {
-      color: var(--nars-accent);
+    /* Barra de progresso no topo */
+    .scroll-progress {
+      background: var(--rose-dark);
     }
+
+    /* 01 · Sobre (bolinha + texto), títulos dos 3 quadros e 02 · Repertório */
+    .about .eyebrow,
+    .about-cell .mono,
+    .repertoire .eyebrow {
+      color: var(--rose-dark);
+    }
+
+    /* Títulos dos cards (Figurino, Projetos autorais, Publicidade e subcards) */
+    .repertoire .rep-card h3 {
+      color: var(--rose-dark);
+    }
+
+    /* Hover do link "Ver XX frames →" (texto e linha inferior) */
+    .repertoire .rep-card[data-open-filter]:hover .rep-open-link {
+      color: var(--rose-dark);
+      border-bottom-color: var(--rose-dark);
+    }
+
 
 
   </style>
