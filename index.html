@@ -11,11 +11,13 @@
 
   <style>
     :root {
-      --paper: #FCF2C7;
-      --paper-deep: #EFE0A2;
-      --mon-pastel: #EC928E;
-      --blue-page: #A9CBE8;
-      --nars-pastel: #F5A9C2;
+      --paper: #FEF0A6;
+      --paper-deep: #F5E289;
+      --mon-pastel: #F3B0AB;
+      --blue-page: #BBD9F2;
+      --rbs-blue-mid: #94C2E8;
+      --rbs-blue-light: #DCEBF8;
+      --nars-pastel: #F7C1D3;
       --ink: #11100E;
       --ink-soft: #4F4942;
       --void: #11100E;
@@ -23,13 +25,11 @@
       --void-text: #F7F5F2;
       --void-muted: #B8B0A3;
       --cherry: #7A1A27;
-      --nars-accent: #F5A9C2;
+      --nars-accent: #F7C1D3;
 
-      /* Paleta de apoio harmonizada */
-      --rev-blue: #A9CBE8;
-      --rev-pink: #F5A9C2;
-      --rev-yellow: #F2D866;
-      --rev-green: #BDD8B4;
+      /* Paleta de apoio */
+      --rev-blue: #BBD9F2;
+      --rev-yellow: #F5D645;
 
       --line-light: rgba(17, 16, 14, 0.14);
       --line-dark: rgba(247, 245, 242, 0.18);
@@ -143,7 +143,7 @@
       position: sticky;
       top: 0;
       z-index: 200;
-      background: rgba(252, 242, 199, 0.92);
+      background: rgba(254, 240, 166, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line-light);
@@ -303,7 +303,7 @@
 
     .case-mon .frame,
     .case-nars .frame {
-      background-color: rgba(252, 242, 199, 0.48);
+      background-color: rgba(255, 255, 255, 0.44);
     }
 
     .frame::before {
@@ -452,8 +452,8 @@
     }
 
     .hero h1 {
-      font-size: clamp(3.4rem, 7.5vw, 5.8rem);
-      line-height: 1.02;
+      font-size: clamp(4rem, 10vw, 7.8rem);
+      line-height: 0.96;
       color: var(--ink);
       margin: 0 0 24px;
     }
@@ -467,9 +467,11 @@
     }
 
     .hero-sub {
-      font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+      font-family: var(--font-contact);
+      font-size: clamp(1rem, 1.65vw, 1.2rem);
+      font-weight: 400;
       color: var(--ink-soft);
-      max-width: 540px;
+      max-width: 560px;
       margin-bottom: 34px;
       line-height: 1.5;
     }
@@ -668,7 +670,7 @@
       color: var(--paper);
     }
 
-    /* 3. CASE MON (vermelho pastel mais intenso) */
+    /* 3. CASE MON (coral-vermelho pastel vivo) */
     .case-mon {
       background: var(--mon-pastel);
       color: var(--ink);
@@ -698,7 +700,7 @@
       box-shadow: 10px 10px 0 var(--ink);
     }
 
-    /* 4. CASE GRUPO RBS (azul pastel mais intenso) */
+    /* 4. CASE GRUPO RBS (azul-céu pastel vivo) */
     .case-rbs {
       background: var(--blue-page);
       color: var(--ink);
@@ -807,19 +809,19 @@
     }
 
     .decision-btn.is-active[data-mode="manter"] {
-      background: var(--rev-green);
+      background: var(--blue-page);
       box-shadow: 3px 3px 0 var(--ink);
       transform: translate(-1px, -1px);
     }
 
     .decision-btn.is-active[data-mode="mudar"] {
-      background: var(--rev-yellow);
+      background: var(--rbs-blue-mid);
       box-shadow: 3px 3px 0 var(--ink);
       transform: translate(-1px, -1px);
     }
 
     .decision-btn.is-active[data-mode="retirar"] {
-      background: var(--rev-pink);
+      background: var(--rbs-blue-light);
       box-shadow: 3px 3px 0 var(--ink);
       transform: translate(-1px, -1px);
     }
@@ -862,7 +864,7 @@
       margin-bottom: 4px;
     }
 
-    /* 5. CASE NARS (rosa pastel mais vivo) */
+    /* 5. CASE NARS (rosa pétala pastel vivo) */
     .case-nars {
       background: var(--nars-pastel);
       color: var(--ink);
@@ -1105,14 +1107,14 @@
 
     .contact-val {
       font-family: var(--font-contact);
-      font-size: clamp(1rem, 2.2vw, 1.45rem);
+      font-size: clamp(0.92rem, 1.3vw, 1.05rem);
       font-weight: 400;
       word-break: break-word;
     }
 
     .contact-val-muted {
       font-family: var(--font-contact);
-      font-size: clamp(0.96rem, 1.8vw, 1.18rem);
+      font-size: clamp(0.88rem, 1.2vw, 0.98rem);
       font-weight: 400;
       color: var(--void-muted);
     }
@@ -1342,7 +1344,7 @@
         <div>
           <h1 class="script-title">Mariana<br>Dias<br>Ferreira</h1>
           <div class="hero-rule"></div>
-          <p class="hero-sub">Operações de marca, gestão de projetos (PMO) e governança — com repertório visual</p>
+          <p class="hero-sub">Operações de marca, gestão de projetos (PMO) e governança com uma pitada de repertório visual</p>
           <div class="hero-actions">
             <a href="#mon" class="btn btn-primary">Ver cases ↓</a>
             <a href="#contato" class="btn btn-ghost">Contato ↗</a>
@@ -1441,7 +1443,7 @@
     </div>
   </section>
 
-  <!-- 3. CASE MON (vermelho pastel mais intenso) -->
+  <!-- 3. CASE MON (coral-vermelho pastel vivo) -->
   <section id="mon" class="case-mon">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1489,7 +1491,7 @@
     </div>
   </section>
 
-  <!-- 4. CASE GRUPO RBS (azul pastel mais intenso) -->
+  <!-- 4. CASE GRUPO RBS (azul-céu pastel vivo) -->
   <section id="rbs" class="case-rbs">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1575,7 +1577,7 @@
     </div>
   </section>
 
-  <!-- 5. CASE NARS (rosa pastel mais vivo) -->
+  <!-- 5. CASE NARS (rosa pétala pastel vivo) -->
   <section id="nars" class="case-nars">
     <div class="container">
       <div class="section-band-head reveal">
