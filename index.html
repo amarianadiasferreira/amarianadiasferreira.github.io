@@ -1648,6 +1648,162 @@
         display: none;
       }
     }
+    /* ===== UNIFICAÇÃO FINAL DOS 3 CASES (MON, RBS, NARS) ===== */
+
+    /* 1. Grade de 3 colunas nas linhas externas (bolinha + rótulo | texto | seta) */
+    #mon .case-row,
+    #rbs .case-row,
+    #nars .case-row {
+      display: grid !important;
+      grid-template-columns: 205px 1fr 20px !important;
+      gap: 16px !important;
+      padding: 16px 0;
+      border-bottom: 1.5px solid rgba(25, 25, 25, 0.16);
+      align-items: start !important;
+    }
+
+    #mon .case-row p,
+    #rbs .case-row p,
+    #nars .case-row p {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin: 0;
+      padding-top: 2px;
+      max-width: 54ch;
+    }
+
+    #mon .case-row-arrow,
+    #rbs .case-row-arrow,
+    #nars .case-row-arrow {
+      display: block;
+      grid-column: 3;
+      justify-self: end;
+      text-align: right;
+      font-size: 0.9rem;
+      line-height: 28px;
+      color: #191919;
+    }
+
+    /* 2. Rótulos externos, cabeçalhos internos e textos do pipeline da RBS em Instrument Serif + cherry */
+    #mon .case-row-label,
+    #rbs .case-row-label,
+    #nars .case-row-label,
+    #mon .ops-head-title,
+    #nars .ops-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono) !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      font-size: 1.05rem !important;
+      line-height: 1.25;
+      color: var(--cherry) !important;
+    }
+
+    #rbs .ops-step-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #rbs .ops-name {
+      font-family: var(--font-mono) !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      font-size: 1.05rem !important;
+      line-height: 1.25;
+      color: var(--cherry) !important;
+    }
+
+    /* 3. Bolinhas 01–04 com borda e fundo lilás pastel em todos os cases */
+    #mon .case-row-num,
+    #rbs .case-row-num,
+    #nars .case-row-num,
+    #rbs .ops-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid #191919 !important;
+      background: var(--lilac-pastel, #E0C3FC) !important;
+      color: #191919 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono) !important;
+      font-size: 0.85rem !important;
+      font-weight: 400 !important;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* 4. Acabamento dos quadros amarelos e molduras de mídia */
+    #mon .ops-sheet,
+    #rbs .ops-sheet,
+    #nars .ops-sheet,
+    #mon .frame,
+    #nars .frame {
+      border: 1.5px solid #191919;
+      box-shadow: 6px 6px 0 #191919;
+    }
+
+    #mon .ops-sheet,
+    #rbs .ops-sheet,
+    #nars .ops-sheet {
+      padding: 20px 22px;
+      margin-top: 22px;
+    }
+
+    #mon .ops-sheet-head,
+    #rbs .ops-sheet-head,
+    #nars .ops-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #mon .ops-sheet-head > span:first-child,
+    #rbs .ops-sheet-head > span:first-child,
+    #nars .ops-sheet-head > span:first-child,
+    #rbs .decision-label,
+    .ops-sheet .decision-label,
+    .decision-wrap .decision-label {
+      font-family: var(--font-mono) !important;
+      font-weight: 400 !important;
+      color: var(--cherry) !important;
+      font-size: 1.05rem;
+    }
+
+    /* 5. Botões ativos das abas mantendo a cor de cada case */
+    #mon .decision-btn.is-active,
+    #rbs .decision-btn.is-active,
+    #nars .decision-btn.is-active {
+      border: 1.5px solid #191919;
+      box-shadow: 3px 3px 0 #191919;
+    }
+
+    #mon .decision-btn.is-active { background: #FFB8B8; }
+    #rbs .decision-btn.is-active { background: #C2DFFF; }
+    #nars .decision-btn.is-active { background: #FFBAE1; }
+
+    /* 6. Leitura limpa no celular */
+    @media (max-width: 760px) {
+      #mon .case-row,
+      #rbs .case-row,
+      #nars .case-row {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+      }
+
+      #mon .case-row-arrow,
+      #rbs .case-row-arrow,
+      #nars .case-row-arrow {
+        display: none !important;
+      }
+    }
 
 
   </style>
@@ -1797,7 +1953,7 @@
     </div>
   </section>
 
-<!-- 3. CASE MON (#FFB8B8) -->
+  <!-- 3. CASE MON (#FFB8B8) -->
   <section id="mon" class="case-mon">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1833,7 +1989,10 @@
           <div class="ops-sheet ops-sheet-mon ops-sheet-compact reveal">
             <div class="decision-wrap">
               <div class="ops-sheet-head" style="margin-bottom: 12px; padding-bottom: 8px;">
-                <span class="mono" style="color: var(--cherry);">03 · Desdobramento</span>
+                <span class="mono ops-head-title" style="color: var(--cherry);">
+                  <span class="case-row-num">03</span>
+                  <span>Desdobramento</span>
+                </span>
                 <span class="mono" style="color: var(--ink-soft);">Canal &amp; Ativação</span>
               </div>
               <div class="decision-tabs decision-tabs-4" role="tablist" aria-label="Frentes de atuação na MON">
@@ -1883,33 +2042,33 @@
                 <span class="ops-num">01</span>
                 <span class="ops-name">Briefing &amp; PI</span>
               </div>
-              <span class="ops-arrow">↘</span>
+              <span class="ops-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="ops-step">
               <div class="ops-step-left">
                 <span class="ops-num">02</span>
                 <span class="ops-name">Alinhamento entre times</span>
               </div>
-              <span class="ops-arrow">↘</span>
+              <span class="ops-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="ops-step">
               <div class="ops-step-left">
                 <span class="ops-num">03</span>
                 <span class="ops-name">Entregas &amp; QA</span>
               </div>
-              <span class="ops-arrow">↘</span>
+              <span class="ops-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="ops-step">
               <div class="ops-step-left">
                 <span class="ops-num">04</span>
                 <span class="ops-name">Relatório no Looker Studio</span>
               </div>
-              <span class="ops-arrow">●</span>
+              <span class="ops-arrow" aria-hidden="true">●</span>
             </div>
           </div>
 
           <div class="decision-wrap">
-<span class="mono decision-label" style="color: var(--cherry) !important;">Leitura de dados · Decisão</span>
+            <span class="mono decision-label" style="color: var(--cherry) !important;">Leitura de dados · Decisão</span>
             <div class="decision-tabs" role="tablist" aria-label="Decisões baseadas em dados">
               <button class="decision-btn is-active" data-mode="manter" type="button">Manter</button>
               <button class="decision-btn" data-mode="mudar" type="button">Mudar</button>
@@ -1931,16 +2090,28 @@
 
           <div class="case-rows">
             <div class="case-row">
-              <span class="case-row-label">01 · Desafio</span>
+              <div class="case-row-label">
+                <span class="case-row-num">01</span>
+                <span>Desafio</span>
+              </div>
               <p>Conectar anunciantes e contas estratégicas (key accounts) às propriedades de entretenimento do grupo (Rede Atlântida, Pretinho Básico e Bola nas Costas) em grandes eventos como Planeta Atlântida 2026 e Expointer 2025.</p>
+              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="case-row">
-              <span class="case-row-label">02 · Meu papel</span>
+              <div class="case-row-label">
+                <span class="case-row-num">02</span>
+                <span>Meu papel</span>
+              </div>
               <p>Traduzir briefings entre comercial, agências e time de criação, gerir Pedidos de Inserção (PIs) e fazer controle de qualidade (QA) das entregas ponta a ponta.</p>
+              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="case-row">
-              <span class="case-row-label">03 · Dados</span>
+              <div class="case-row-label">
+                <span class="case-row-num">03</span>
+                <span>Dados</span>
+              </div>
               <p>Relatórios de KPIs e pós-venda no Looker Studio (com apoio de IA) para decidir o que manter, mudar ou retirar.</p>
+              <span class="case-row-arrow" aria-hidden="true">●</span>
             </div>
           </div>
         </div>
@@ -1984,7 +2155,10 @@
           <div class="ops-sheet ops-sheet-nars ops-sheet-compact reveal">
             <div class="decision-wrap">
               <div class="ops-sheet-head" style="margin-bottom: 12px; padding-bottom: 8px;">
-                <span class="mono" style="color: var(--cherry);">03 · Ficha &amp; Reconhecimento</span>
+                <span class="mono ops-head-title" style="color: var(--cherry);">
+                  <span class="case-row-num">03</span>
+                  <span>Ficha &amp; Reconhecimento</span>
+                </span>
                 <span class="mono" style="color: var(--ink-soft);">Bastidor</span>
               </div>
               <div class="decision-tabs" role="tablist" aria-label="Detalhes do projeto NARS">
@@ -2011,7 +2185,6 @@
       </div>
     </div>
   </section>
-
 
 
 
