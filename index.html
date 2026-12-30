@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mariana Dias Ferreira — Operações de Marca, Projetos e Direção Criativa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-light: #F6F4EF;
+      --bg-dark: #181716;
+      --surface-light: #ECE8DF;
+      --surface-dark: #232120;
+      --text-dark: #1A1918;
+      --text-muted: #5A554F;
+      --text-light: #F6F4EF;
+      --text-light-muted: #C2BCB2;
+      --accent: #7A1F2B;
+      --border-light: rgba(26, 25, 24, 0.14);
+      --border-dark: rgba(246, 244, 239, 0.16);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .dark .label {
+      color: #D48A92;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    section.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      padding: 64px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.4rem, 7vw, 5.8rem);
+      margin-bottom: 24px;
+    }
+
+    .hero-rule {
+      width: 56px;
+      height: 1px;
+      background-color: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .hero-sub {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      max-width: 440px;
+      line-height: 1.7;
+    }
+
+    .hero-photo {
+      aspect-ratio: 4 / 5;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+      border-top: 1px solid var(--border-light);
+      padding-top: 64px;
+    }
+
+    .about h2 {
+      font-size: clamp(2.8rem, 5vw, 4rem);
+    }
+
+    .about-text {
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      line-height: 1.6;
+      color: var(--text-dark);
+      padding-left: 36px;
+      border-left: 1px solid var(--border-light);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .case-grid.reverse {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .case h2 {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      margin-bottom: 32px;
+    }
+
+    .case-block {
+      margin-bottom: 22px;
+    }
+
+    .case-block strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .dark .case-block strong {
+      color: #D48A92;
+    }
+
+    .case-block p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .dark .case-block p {
+      color: var(--text-light-muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+    }
+
+    .dark .tag {
+      border-color: var(--border-dark);
+      color: var(--text-light-muted);
+    }
+
+    .case-media {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      aspect-ratio: 4 / 4.2;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .flow-card {
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-light);
+      padding: 36px 28px;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .flow-step:last-child {
+      border-bottom: none;
+    }
+
+    .flow-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      min-width: 28px;
+    }
+
+    .flow-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .rep-header {
+      margin-bottom: 48px;
+    }
+
+    .rep-header h2 {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+    }
+
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .rep-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rep-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .rep-img {
+      aspect-ratio: 4 / 3;
+      background-color: var(--surface-light);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .rep-card h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .rep-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .contact {
+      padding: 112px 0 64px;
+    }
+
+    .contact h2 {
+      font-size: clamp(3.2rem, 6vw, 5rem);
+      margin-bottom: 36px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 72px;
+    }
+
+    .contact-links a {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-light);
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 10px;
+      max-width: 460px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-links a:hover {
+      color: #D48A92;
+      border-color: #D48A92;
+    }
+
+    .footer-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light-muted);
+      border-top: 1px solid var(--border-dark);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .case-grid,
+      .case-grid.reverse {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-text {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .rep-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      nav a:not(:last-child):not(:nth-child(2)):not(:nth-child(3)) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 68px 0;
+      }
+
+      .rep-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 48px 0 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#topo" class="nav-brand">Mariana Dias Ferreira</a>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#mon">MON</a>
+        <a href="#rbs">RBS</a>
+        <a href="#repertorio">Repertório</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="topo" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="label">Porto Alegre, RS</span>
+        <h1 class="display-title">Mariana Dias Ferreira</h1>
+        <div class="hero-rule"></div>
+        <p class="hero-sub">Operações de marca, projetos e direção criativa</p>
+      </div>
+      <div class="hero-photo">
+        <!-- Quando subir a foto na raiz do repositório, troque a linha abaixo por: <img src="capa.jpg" alt="Mariana Dias Ferreira"> -->
+        <span>capa.jpg</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="about">
+    <div class="container about-grid">
+      <div>
+        <span class="label">01</span>
+        <h2 class="display-title">Sobre</h2>
+      </div>
+      <p class="about-text">
+        Uno processos, dados e repertório cultural para tirar ideias criativas do papel. Trabalho com marcas, mídia, moda e audiovisual, em Porto Alegre.
+      </p>
+    </div>
+  </section>
+
+  <section id="mon" class="dark case">
+    <div class="container case-grid">
+      <div>
+        <span class="label">Case 01 · Posicionamento e conteúdo</span>
+        <h2 class="display-title">MON</h2>
+
+        <div class="case-block">
+          <strong>Desafio</strong>
+          <p>Estruturar o posicionamento de uma consultoria de colaborações entre Brasil e Europa.</p>
+        </div>
+
+        <div class="case-block">
+          <strong>O que foi feito</strong>
+          <p>Mapeamento competitivo, SWOT e cinco pilares editoriais.</p>
+        </div>
+
+        <div class="case-block">
+          <strong>Desdobramento</strong>
+          <p>Instagram, LinkedIn, Substack e a ativação La Trama, em Barcelona.</p>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Instagram</span>
+          <span class="tag">LinkedIn</span>
+          <span class="tag">Substack</span>
+          <span class="tag">La Trama · Barcelona</span>
+        </div>
+      </div>
+
+      <div class="case-media">
+        <!-- Troque por: <img src="case-mon.jpg" alt="Case MON Collective"> -->
+        <span>case-mon.jpg</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="rbs" class="case">
+    <div class="container case-grid reverse">
+      <div class="flow-card">
+        <span class="label">Fluxo operacional</span>
+        <div class="flow-step">
+          <span class="flow-num">01</span>
+          <span class="flow-title">Briefing</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">02</span>
+          <span class="flow-title">Alinhamento entre times</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">03</span>
+          <span class="flow-title">Acompanhamento de entregas</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">04</span>
+          <span class="flow-title">Relatório de performance</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Manter</span>
+          <span class="tag">Mudar</span>
+          <span class="tag">Retirar</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="label">Case 02 · Campanhas digitais</span>
+        <h2 class="display-title">Grupo RBS</h2>
+
+        <div class="case-block">
+          <strong>Desafio</strong>
+          <p>Conectar anunciantes às propriedades de entretenimento do grupo.</p>
+        </div>
+
+        <div class="case-block">
+          <strong>Meu papel</strong>
+          <p>Traduzir briefings, alinhar times e acompanhar as entregas.</p>
+        </div>
+
+        <div class="case-block">
+          <strong>Dados</strong>
+          <p>Relatórios de performance para decidir o que manter, mudar ou retirar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="repertorio">
+    <div class="container">
+      <div class="rep-header">
+        <span class="label">02 · Acervo selecionado</span>
+        <h2 class="display-title">Repertório visual</h2>
+      </div>
+
+      <div class="rep-grid">
+        <article class="rep-card">
+          <span class="rep-num">01</span>
+          <div class="rep-img">
+            <!-- <img src="figurino.jpg" alt="Figurino"> -->
+            <span>figurino.jpg</span>
+          </div>
+          <h3>Figurino</h3>
+          <p>Afonso Antunes, Paola Kirst, Pedro Cassel, "Pessoas são Prédios", "Que Será, Será", editorial para Amplo, ensaios com Sara de Abreu e Vitória Greff.</p>
+        </article>
+
+        <article class="rep-card">
+          <span class="rep-num">02</span>
+          <div class="rep-img">
+            <!-- <img src="pesquisa.jpg" alt="Pesquisa"> -->
+            <span>pesquisa.jpg</span>
+          </div>
+          <h3>Pesquisa</h3>
+          <p>Moda histórica para o Museu Júlio de Castilhos.</p>
+        </article>
+
+        <article class="rep-card">
+          <span class="rep-num">03</span>
+          <div class="rep-img">
+            <!-- <img src="cineclube-mon.jpg" alt="Arte, cinema e social media"> -->
+            <span>cineclube-mon.jpg</span>
+          </div>
+          <h3>Arte, cinema e social media</h3>
+          <p>Cineclube do Terror, com atuação em imprensa no Festival de Gramado (2023), e MON.</p>
+        </article>
+
+        <article class="rep-card">
+          <span class="rep-num">04</span>
+          <div class="rep-img">
+            <!-- <img src="desaparecer.jpg" alt="Filme Desaparecer"> -->
+            <span>Desaparecer · 2019</span>
+          </div>
+          <h3>Direção</h3>
+          <p>"Desaparecer", estreia na direção, Cine Esquema Novo (2019).</p>
+        </article>
+
+        <article class="rep-card">
+          <span class="rep-num">05</span>
+          <div class="rep-img">
+            <!-- <img src="publicidade.jpg" alt="Publicidade"> -->
+            <span>Unimed · Expointer</span>
+          </div>
+          <h3>Publicidade</h3>
+          <p>"Bicicleta" (Unimed), Profissionais do Ano Sul 2021; "Superar é da nossa natureza" (Expointer), bronze no Salão ARP 2024.</p>
+        </article>
+
+        <article class="rep-card">
+          <span class="rep-num">06</span>
+          <div class="rep-img">
+            <!-- <img src="nars.jpg" alt="Criação de conteúdo Nars"> -->
+            <span>nars.jpg</span>
+          </div>
+          <h3>Criação de conteúdo</h3>
+          <p>Nars, Top 3 em Melhor Conteúdo Digital Brasileiro (2025).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="dark contact">
+    <div class="container">
+      <span class="label">Contato</span>
+      <h2 class="display-title">Vamos conversar?</h2>
+
+      <div class="contact-links">
+        <a href="mailto:amarianadiasferreira@gmail.com">amarianadiasferreira@gmail.com</a>
+        <a href="https://linkedin.com/in/amarianadiasferreira" target="_blank" rel="noopener">linkedin.com/in/amarianadiasferreira</a>
+        <a href="[inserir link]" target="_blank" rel="noopener">CV completo (ATS) ↗</a>
+      </div>
+
+      <div class="footer-meta">
+        © 2026 Mariana Dias Ferreira · Porto Alegre, RS
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
