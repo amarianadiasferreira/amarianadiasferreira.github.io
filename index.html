@@ -1410,6 +1410,114 @@
         scroll-behavior: auto;
       }
     }
+        /* ===== UNIFICAÇÃO VISUAL DOS 3 CASES (MON, RBS, NARS) ===== */
+
+    /* 1. Ritmo e grade das linhas (01 · Desafio / 02 · Execução) */
+    #mon .case-row,
+    #rbs .case-row,
+    #nars .case-row {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(25, 25, 25, 0.14);
+      align-items: start;
+    }
+
+    #mon .case-row-label,
+    #rbs .case-row-label,
+    #nars .case-row-label {
+      font-family: var(--font-mono);
+      color: var(--cherry);
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+
+    #mon .case-row p,
+    #rbs .case-row p,
+    #nars .case-row p {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin: 0;
+      max-width: 54ch;
+    }
+
+    /* 2. Acabamento idêntico nos 3 quadros amarelos */
+    #mon .ops-sheet,
+    #rbs .ops-sheet,
+    #nars .ops-sheet {
+      border: 1.5px solid #191919;
+      box-shadow: 6px 6px 0 #191919;
+      padding: 20px 22px;
+      margin-top: 22px;
+    }
+
+    /* Cabeçalhos internos em cherry nos 3 quadros */
+    #mon .ops-sheet-head span:first-child,
+    #rbs .ops-sheet-head span:first-child,
+    #nars .ops-sheet-head span:first-child,
+    #rbs .decision-label,
+    .ops-sheet .decision-label,
+    .decision-wrap .decision-label {
+      font-family: var(--font-mono);
+      color: var(--cherry) !important;
+      font-size: 1.02rem;
+    }
+
+    /* 3. Bolinhas numeradas + setas compactas */
+    .ops-sheet-compact .ops-pipeline {
+      margin-bottom: 14px;
+    }
+
+    .ops-sheet-compact .ops-step {
+      padding: 6px 0;
+    }
+
+    #mon .ops-num,
+    #rbs .ops-num,
+    #nars .ops-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid #191919;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    #mon .ops-name,
+    #rbs .ops-name,
+    #nars .ops-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    #mon .ops-num { background: #FFD6CC; }
+    #nars .ops-num { background: #FFBAE1; }
+
+    /* 4. Botões ativos das abas na cor de cada case */
+    #mon .decision-btn.is-active,
+    #rbs .decision-btn.is-active,
+    #nars .decision-btn.is-active {
+      border: 1.5px solid #191919;
+      box-shadow: 3px 3px 0 #191919;
+    }
+
+    #mon .decision-btn.is-active { background: #FFD6CC; }
+    #nars .decision-btn.is-active { background: #FFBAE1; }
+
+    /* 5. Borda e sombra dura nas mídias da MON e da NARS */
+    #mon .frame,
+    #nars .frame {
+      border: 1.5px solid #191919;
+      box-shadow: 6px 6px 0 #191919;
+    }
+
   </style>
 </head>
 <body>
