@@ -1518,6 +1518,61 @@
       box-shadow: 6px 6px 0 #191919;
     }
 
+    /* ===== RESTO DO CASE (MON e NARS) COM A LINGUAGEM DA RBS ===== */
+
+#mon .case-row,
+#nars .case-row {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1.5px solid rgba(25, 25, 25, 0.16);
+  align-items: start;
+}
+
+/* Cabeçalho à esquerda: bolinha + título em negrito */
+#mon .case-row-label,
+#nars .case-row-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: #191919;
+}
+
+/* Bolinha numerada antes do rótulo */
+#mon .case-row-num,
+#nars .case-row-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid #191919;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+#mon .case-row-num { background: #FFD6CC; }
+#nars .case-row-num { background: #FFBAE1; }
+
+/* Texto da direita com um respiro mais firme */
+#mon .case-row p,
+#nars .case-row p {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.52;
+  color: #191919;
+  margin: 0;
+  max-width: 56ch;
+}
+
+
   </style>
 </head>
 <body>
@@ -1665,7 +1720,7 @@
     </div>
   </section>
 
- <!-- 3. CASE MON (#FFB8B8) -->
+<!-- 3. CASE MON (#FFB8B8) -->
   <section id="mon" class="case-mon">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1679,20 +1734,29 @@
 
           <div class="case-rows">
             <div class="case-row">
-              <span class="case-row-label">01 · Desafio</span>
+              <div class="case-row-label">
+                <span class="case-row-num">01</span>
+                <span>Desafio</span>
+              </div>
               <p>Estruturar o posicionamento digital e a operação criativa de uma consultoria de colaborações entre Brasil e Europa.</p>
+              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
+
             <div class="case-row">
-              <span class="case-row-label">02 · Operação &amp; Estratégia</span>
+              <div class="case-row-label">
+                <span class="case-row-num">02</span>
+                <span>Operação &amp; Estratégia</span>
+              </div>
               <p>Documentação de processos (SOPs), controle de pipelines internos e externos, sprints e prazos, somados a mapeamento competitivo, SWOT e cinco pilares editoriais.</p>
+              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
-                     </div>
+          </div>
 
           <!-- Etapa 03 · Desdobramento (quadro interativo) -->
           <div class="ops-sheet ops-sheet-mon ops-sheet-compact reveal">
             <div class="decision-wrap">
               <div class="ops-sheet-head" style="margin-bottom: 12px; padding-bottom: 8px;">
-                <span class="mono" style="color: var(--cherry);>03 · Desdobramento</span>
+                <span class="mono" style="color: var(--cherry);">03 · Desdobramento</span>
                 <span class="mono" style="color: var(--ink-soft);">Canal &amp; Ativação</span>
               </div>
               <div class="decision-tabs decision-tabs-4" role="tablist" aria-label="Frentes de atuação na MON">
@@ -1821,12 +1885,21 @@
 
           <div class="case-rows">
             <div class="case-row">
-              <span class="case-row-label">01 · Desafio</span>
+              <div class="case-row-label">
+                <span class="case-row-num">01</span>
+                <span>Desafio</span>
+              </div>
               <p>Desafio de conteúdo autoral voltado exclusivamente à criatividade e direção visual, fora da lógica de mídia paga e KPIs.</p>
+              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
+
             <div class="case-row">
-              <span class="case-row-label">02 · Execução</span>
+              <div class="case-row-label">
+                <span class="case-row-num">02</span>
+                <span>Execução</span>
+              </div>
               <p>Vídeo curto (Reels) gravado durante um editorial em que atuei como figurinista, captando a aplicação de um produto da marca na modelo (Vitória Greff). A edição segue uma visão cinematográfica, unindo ritmo de bastidor e acabamento estético.</p>
+              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
           </div>
 
@@ -1861,6 +1934,7 @@
       </div>
     </div>
   </section>
+
 
 
 
