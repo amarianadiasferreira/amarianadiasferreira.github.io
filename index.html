@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=MonteCarlo&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Luxurious+Script&family=MonteCarlo&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -35,12 +35,21 @@
       --line-light: rgba(17, 16, 14, 0.14);
       --line-dark: rgba(247, 245, 242, 0.18);
 
-      --font-script: 'MonteCarlo', 'Brush Script MT', cursive;
+      /* Opções de script (deixe apenas uma descomentada para testar) */
+      --font-script: 'Pinyon Script', 'Brush Script MT', cursive;
+      /* --font-script: 'MonteCarlo', 'Brush Script MT', cursive; */
+      /* --font-script: 'Luxurious Script', 'Brush Script MT', cursive; */
+
       --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-contact: 'Chivo', -apple-system, BlinkMacSystemFont, sans-serif;
       /* Etiquetas e índices em Instrument Serif */
       --font-mono: 'Instrument Serif', Georgia, serif;
     }
+
+    .script-pinyon { font-family: 'Pinyon Script', cursive; }
+    .script-montecarlo { font-family: 'MonteCarlo', cursive; }
+    .script-luxurious { font-family: 'Luxurious Script', cursive; }
+
 
     * {
       box-sizing: border-box;
@@ -138,6 +147,37 @@
     .dark .eyebrow {
       color: var(--nars-accent);
     }
+
+    /* Títulos da lista do esquema em Chivo */
+.ops-name {
+  font-family: var(--font-contact);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Cores próprias para as caixas da MON e da NARS */
+.ops-sheet-mon .ops-num,
+.ops-sheet-mon .decision-btn.is-active {
+  background: var(--mon-pastel);
+}
+
+.ops-sheet-nars .ops-num,
+.ops-sheet-nars .decision-btn.is-active {
+  background: var(--nars-pastel);
+}
+
+.ops-sheet-compact {
+  margin-top: 24px;
+}
+
+.decision-tabs-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 520px) {
+  .decision-tabs-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
     /* Cabeçalho fixo */
     header {
@@ -1342,7 +1382,7 @@
 
       <div class="hero-grid">
         <div>
-          <h1 class="script-title">Mariana<br>Dias<br>Ferreira</h1>
+          <h1 class="script-title script-pinyon">Mariana<br>Dias<br>Ferreira</h1>
           <div class="hero-rule"></div>
           <p class="hero-sub">Operações, gestão de projetos (PMO) e governança para negócios, marcas e branded content</p>
           <div class="hero-actions">
@@ -1404,7 +1444,7 @@
 
       <div class="about-grid reveal">
         <div>
-          <h2 class="script-title">Sobre</h2>
+          <h2 class="script-title script-luxurious">Sobre</h2>
         </div>
 
         <div>
@@ -1431,7 +1471,7 @@
     </div>
   </section>
 
-  <!-- 3. CASE MON (#FFB8B8) -->
+ <!-- 3. CASE MON (#FFB8B8) -->
   <section id="mon" class="case-mon">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1441,7 +1481,7 @@
 
       <div class="case-mon-grid">
         <div class="reveal">
-          <h2 class="script-title case-title">MON</h2>
+          <h2 class="script-title script-luxurious">MON</h2>
 
           <div class="case-rows">
             <div class="case-row">
@@ -1458,6 +1498,51 @@
             </div>
           </div>
 
+          <!-- FIRULA INTERATIVA MON -->
+          <div class="ops-sheet ops-sheet-mon ops-sheet-compact reveal">
+            <div class="ops-sheet-head">
+              <span class="mono" style="color: #3F2422;">Arquitetura de operação</span>
+              <span class="mono" style="color: var(--ink-soft);">01 → 03</span>
+            </div>
+
+            <div class="ops-pipeline">
+              <div class="ops-step">
+                <div class="ops-step-left">
+                  <span class="ops-num">01</span>
+                  <span class="ops-name">Diagnóstico, SWOT &amp; Pilares</span>
+                </div>
+                <span class="ops-arrow">↘</span>
+              </div>
+              <div class="ops-step">
+                <div class="ops-step-left">
+                  <span class="ops-num">02</span>
+                  <span class="ops-name">SOPs, Pipelines &amp; Sprints</span>
+                </div>
+                <span class="ops-arrow">↘</span>
+              </div>
+              <div class="ops-step">
+                <div class="ops-step-left">
+                  <span class="ops-num">03</span>
+                  <span class="ops-name">Operação Multicanal</span>
+                </div>
+                <span class="ops-arrow">●</span>
+              </div>
+            </div>
+
+            <div class="decision-wrap">
+              <span class="mono decision-label">Frentes · Canal &amp; Ativação</span>
+              <div class="decision-tabs decision-tabs-4" role="tablist" aria-label="Frentes de atuação na MON">
+                <button class="decision-btn mon-tab-btn is-active" data-mon="instagram" type="button">Instagram</button>
+                <button class="decision-btn mon-tab-btn" data-mon="linkedin" type="button">LinkedIn</button>
+                <button class="decision-btn mon-tab-btn" data-mon="substack" type="button">Substack</button>
+                <button class="decision-btn mon-tab-btn" data-mon="latrama" type="button">La Trama</button>
+              </div>
+              <div class="decision-status" id="monStatus">
+                <strong>Instagram:</strong> curadoria visual, matriz dos cinco pilares editoriais e calendário inicial focado em posicionamento e repertório.
+              </div>
+            </div>
+          </div>
+
           <div class="pill-row">
             <span class="pill">SOPs &amp; Pipelines</span>
             <span class="pill">Sprints</span>
@@ -1470,7 +1555,7 @@
           <div class="frame mon-frame" data-slot="MON · case-mon.jpg">
             <img src="case-mon.jpg" alt="Case MON · operação criativa e posicionamento" />
           </div>
-                   <div class="frame-meta">
+          <div class="frame-meta">
             <span>Anexo 01 · Acervo / divulgação</span>
             <span>Brasil · Europa / Barcelona</span>
           </div>
@@ -1544,7 +1629,7 @@
         </div>
 
         <div class="reveal">
-          <h2 class="script-title case-title">Grupo RBS</h2>
+          <h2 class="script-title script-luxurious">Grupo RBS</h2>
 
           <div class="case-rows">
             <div class="case-row">
@@ -1575,7 +1660,7 @@
 
       <div class="case-nars-grid">
         <div class="reveal">
-          <h2 class="script-title case-title">Nars</h2>
+          <h2 class="script-title script-luxurious">NARS</h2>
 
           <div class="case-rows">
             <div class="case-row">
@@ -1592,6 +1677,50 @@
             </div>
           </div>
 
+          <!-- FIRULA INTERATIVA NARS -->
+          <div class="ops-sheet ops-sheet-nars ops-sheet-compact reveal">
+            <div class="ops-sheet-head">
+              <span class="mono" style="color: #3D262E;">Bastidor &amp; Entrega</span>
+              <span class="mono" style="color: var(--ink-soft);">01 → 03</span>
+            </div>
+
+            <div class="ops-pipeline">
+              <div class="ops-step">
+                <div class="ops-step-left">
+                  <span class="ops-num">01</span>
+                  <span class="ops-name">Set de figurino (captação)</span>
+                </div>
+                <span class="ops-arrow">↘</span>
+              </div>
+              <div class="ops-step">
+                <div class="ops-step-left">
+                  <span class="ops-num">02</span>
+                  <span class="ops-name">Edição cinematográfica</span>
+                </div>
+                <span class="ops-arrow">↘</span>
+              </div>
+              <div class="ops-step">
+                <div class="ops-step-left">
+                  <span class="ops-num">03</span>
+                  <span class="ops-name">Top 3 Brasil · 2025</span>
+                </div>
+                <span class="ops-arrow">●</span>
+              </div>
+            </div>
+
+            <div class="decision-wrap">
+              <span class="mono decision-label">Ficha técnica · Clique para abrir</span>
+              <div class="decision-tabs" role="tablist" aria-label="Detalhes do projeto NARS">
+                <button class="decision-btn nars-tab-btn is-active" data-nars="conceito" type="button">Conceito</button>
+                <button class="decision-btn nars-tab-btn" data-nars="execucao" type="button">Captação</button>
+                <button class="decision-btn nars-tab-btn" data-nars="premio" type="button">Prêmio</button>
+              </div>
+              <div class="decision-status" id="narsStatus">
+                <strong>Conceito:</strong> peça autoral fora da lógica de mídia paga, guiada por repertório visual e direção de cena.
+              </div>
+            </div>
+          </div>
+
           <div class="pill-row">
             <span class="pill">Reels</span>
             <span class="pill">Conteúdo autoral</span>
@@ -1602,7 +1731,7 @@
 
         <div class="nars-media-wrap reveal">
           <div class="frame nars-frame" data-slot="NARS · case-nars.jpg">
-            <img src="case-nars.jpg" alt="Case Nars · Reels · Powermatte High-Intensity Lip Pencil" />
+            <img src="case-nars.jpg" alt="Case NARS · Reels · Powermatte High-Intensity Lip Pencil" />
           </div>
           <div class="frame-meta">
             <span>Anexo 03</span>
@@ -1613,6 +1742,7 @@
     </div>
   </section>
 
+
   <!-- 6. REPERTÓRIO VISUAL -->
   <section id="repertorio" class="repertoire">
     <div class="container">
@@ -1622,7 +1752,7 @@
       </div>
 
       <div class="rep-top reveal">
-        <h2 class="script-title">Repertório visual</h2>
+        <h2 class="script-title script-luxurious">Repertório visual</h2>
         <p class="rep-hint">Olhar que sustenta minha atuação em projetos: vivência prática de set, figurino e direção para falar a mesma língua de quem cria e de quem executa.</p>
       </div>
 
@@ -1821,7 +1951,7 @@
   <section id="contato" class="contact dark">
     <div class="container">
       <span class="eyebrow">Contato</span>
-      <h2 class="script-title">Vamos conversar?</h2>
+      <h2 class="script-title script-luxurious">Vamos conversar?</h2>
 
       <div class="contact-list reveal">
         <div class="contact-row">
@@ -1946,6 +2076,8 @@
       });
     });
 
+    
+
     // Filtros em duas camadas do Repertório Visual
     const filterBtns = document.querySelectorAll('.filter-btn');
     const repGrid = document.getElementById('repGrid');
@@ -2006,7 +2138,42 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
 
+        // ... resto do seu código JS (como o da RBS) ...
+
+    // Abas interativas · MON
+    const monCopy = {
+      instagram: '<strong>Instagram:</strong> curadoria visual, matriz dos cinco pilares editoriais e calendário inicial focado em posicionamento e repertório.',
+      linkedin: '<strong>LinkedIn:</strong> construção de autoridade institucional, visão das fundadoras e narrativa estratégica para mercado Brasil e Europa.',
+      substack: '<strong>Substack:</strong> ensaios e leitura aprofundada sobre cultura, colaborações de marca e bastidores de mercado.',
+      latrama: '<strong>La Trama:</strong> planejamento e redação da comunicação da ativação física em Barcelona (ARCHIVO™).'
+    };
+
+    document.querySelectorAll('.mon-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mon-tab-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const target = document.getElementById('monStatus');
+        if (target) target.innerHTML = monCopy[btn.dataset.mon];
+      });
+    });
+
+    // Abas interativas · NARS
+    const narsCopy = {
+      conceito: '<strong>Conceito:</strong> peça autoral fora da lógica de mídia paga, guiada por repertório visual e direção de cena.',
+      execucao: '<strong>Captação:</strong> gravado durante editorial em que atuei como figurinista, com foco na aplicação do Powermatte Lip Pencil na modelo Vitória Greff.',
+      premio: '<strong>Prêmio:</strong> Top 3 em Melhor Conteúdo Digital Brasileiro (2025) e convite para o Beauty 4 Creators, do Grupo Shiseido, em São Paulo.'
+    };
+
+    document.querySelectorAll('.nars-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nars-tab-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const target = document.getElementById('narsStatus');
+        if (target) target.innerHTML = narsCopy[btn.dataset.nars];
+      });
+    });
+  </script>
 </body>
 </html>
+
