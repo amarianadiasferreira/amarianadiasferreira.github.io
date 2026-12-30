@@ -200,11 +200,7 @@
       color: var(--paper);
     }
 
-    .live-clock {
-      color: var(--ink-soft);
-      white-space: nowrap;
-    }
-
+  
     .desktop-nav {
       display: flex;
       align-items: center;
@@ -1375,9 +1371,7 @@
         padding: 0 20px;
       }
 
-      .live-clock {
-        display: none;
-      }
+ 
 
       .hero {
         padding: 20px 0 56px;
@@ -2265,23 +2259,7 @@
       progressBar.style.width = pct + '%';
     }, { passive: true });
 
-    // Relógio ao vivo de Porto Alegre
-    const clockEl = document.getElementById('poaClock');
-    function updateClock() {
-      try {
-        const now = new Date();
-        const time = new Intl.DateTimeFormat('pt-BR', {
-          timeZone: 'America/Sao_Paulo',
-          hour: '2-digit',
-          minute: '2-digit'
-        }).format(now);
-        clockEl.textContent = `POA · ${time}`;
-      } catch (e) {
-        clockEl.textContent = 'POA · RS';
-      }
-    }
-    updateClock();
-    setInterval(updateClock, 30000);
+
 
     // Menu mobile em tela cheia
     const menuOpen = document.getElementById('menuOpen');
