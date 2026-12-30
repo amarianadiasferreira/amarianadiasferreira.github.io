@@ -7,23 +7,36 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-light: #F6F4EF;
-      --bg-dark: #181716;
-      --surface-light: #ECE8DF;
-      --surface-dark: #232120;
-      --text-dark: #1A1918;
-      --text-muted: #5A554F;
-      --text-light: #F6F4EF;
-      --text-light-muted: #C2BCB2;
-      --accent: #7A1F2B;
-      --border-light: rgba(26, 25, 24, 0.14);
-      --border-dark: rgba(246, 244, 239, 0.16);
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --paper: #F3EEE4;
+      --paper-deep: #E7DFD1;
+      --blue-page: #E2E9EE;
+      --ink: #11100E;
+      --ink-soft: #4F4942;
+      --void: #11100E;
+      --void-surface: #1A1816;
+      --void-text: #F3EEE4;
+      --void-muted: #B8B0A3;
+      --cherry: #8C1D2C;
+      --cherry-bright: #D67A86;
+
+      /* Paleta inspirada nas páginas de revisão de roteiro */
+      --rev-blue: #B7CCE0;
+      --rev-pink: #EABEC6;
+      --rev-yellow: #EDE0A4;
+      --rev-green: #C6D9C2;
+      --rev-buff: #E6D2B5;
+
+      --line-light: rgba(17, 16, 14, 0.16);
+      --line-strong: rgba(17, 16, 14, 0.85);
+      --line-dark: rgba(243, 238, 228, 0.18);
+
+      --font-script: 'Pinyon Script', 'Brush Script MT', cursive;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     * {
@@ -37,12 +50,24 @@
     }
 
     body {
-      background-color: var(--bg-light);
-      color: var(--text-dark);
+      background-color: var(--paper);
+      color: var(--ink);
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.62;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Textura sutil de papel / filme */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     a {
@@ -50,606 +75,1465 @@
       text-decoration: none;
     }
 
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Barra de progresso no topo */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--cherry);
+      z-index: 300;
+      transition: width 0.08s linear;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    .display-title {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+    /* Tipografia */
+    .script-title {
+      font-family: var(--font-script);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: 0.005em;
+      padding-left: 0.03em;
+      padding-right: 0.14em;
+      display: inline-block;
     }
 
-    .label {
+    .mono {
+      font-family: var(--font-mono);
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 14px;
     }
 
-    .dark .label {
-      color: #D48A92;
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cherry);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .dark .eyebrow {
+      color: var(--rev-pink);
+    }
+
+    /* Cores de revisão de roteiro */
+    .rev-strip {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .rev-chip {
+      width: 16px;
+      height: 6px;
+      display: inline-block;
+      border: 1px solid rgba(17, 16, 14, 0.22);
+    }
+
+    /* Cabeçalho fixo */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(246, 244, 239, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
+      z-index: 200;
+      background: rgba(243, 238, 228, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-light);
     }
 
     .nav-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .brand-mark:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .live-clock {
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .desktop-nav a:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .menu-btn {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 13px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+    }
+
+    /* Menu mobile em tela cheia */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: var(--void);
+      color: var(--void-text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 28px 40px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .drawer-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-dark);
     }
 
-    .nav-brand {
-      font-size: 0.75rem;
-      font-weight: 600;
+    .drawer-close {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      padding: 7px 14px;
+      border: 1px solid var(--void-text);
+      border-radius: 999px;
+      color: var(--void-text);
     }
 
-    nav {
+    .drawer-links {
       display: flex;
-      gap: 20px;
+      flex-direction: column;
+      gap: 4px;
+      margin: auto 0;
     }
 
-    nav a {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.2s ease;
+    .drawer-links a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--font-script);
+      font-size: 2.7rem;
+      line-height: 1.05;
     }
 
-    nav a:hover {
-      color: var(--accent);
+    .drawer-links a span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--rev-pink);
     }
 
-    section {
-      padding: 96px 0;
+    /* Moldura de foto com placeholder automático */
+    .frame {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--paper-deep);
+      border: 1px solid var(--ink);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 14px,
+        rgba(17, 16, 14, 0.035) 14px,
+        rgba(17, 16, 14, 0.035) 15px
+      );
     }
 
-    section.dark {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
+    .dark .frame {
+      background-color: var(--void-surface);
+      border-color: var(--line-dark);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 14px,
+        rgba(243, 238, 228, 0.04) 14px,
+        rgba(243, 238, 228, 0.04) 15px
+      );
     }
 
-    .hero {
-      min-height: calc(100vh - 64px);
+    .frame::before {
+      content: "+";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .frame::after {
+      content: attr(data-slot);
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
-      padding: 64px 0;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    .dark .frame::before,
+    .dark .frame::after {
+      color: var(--void-muted);
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+      z-index: 3;
+    }
+
+    .frame.has-img {
+      background-image: none;
+    }
+
+    .frame.has-img::before,
+    .frame.has-img::after {
+      display: none;
+    }
+
+    .frame.has-img img {
+      opacity: 1;
+    }
+
+    .frame.has-img:hover img {
+      transform: scale(1.03);
+    }
+
+    .frame-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 2px 0;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .dark .frame-meta {
+      color: var(--void-muted);
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--cherry);
+      border-color: var(--cherry);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost:hover {
+      background: var(--rev-yellow);
+      transform: translateY(-2px);
+    }
+
+    /* 1. CAPA */
+    .hero {
+      padding: 28px 0 64px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--line-light);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
       gap: 56px;
       align-items: center;
     }
 
     .hero h1 {
-      font-size: clamp(3.4rem, 7vw, 5.8rem);
-      margin-bottom: 24px;
+      font-size: clamp(3.6rem, 9vw, 7.2rem);
+      color: var(--ink);
+      margin: 18px 0 24px;
     }
 
     .hero-rule {
-      width: 56px;
+      width: 100%;
+      max-width: 440px;
       height: 1px;
-      background-color: var(--accent);
+      background: var(--ink);
       margin-bottom: 22px;
     }
 
     .hero-sub {
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      max-width: 440px;
-      line-height: 1.7;
+      font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+      color: var(--ink-soft);
+      max-width: 470px;
+      margin-bottom: 34px;
+      line-height: 1.5;
     }
 
-    .hero-photo {
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-photo-wrap {
+      max-width: 420px;
+      width: 100%;
+      justify-self: end;
+    }
+
+    .hero-frame {
       aspect-ratio: 4 / 5;
-      background-color: var(--surface-light);
-      border: 1px solid var(--border-light);
+      box-shadow: 12px 12px 0 var(--paper-deep), 12px 12px 0 1px var(--ink);
+    }
+
+    /* Faixa em movimento (Marquee) */
+    .marquee-band {
+      background: var(--void);
+      color: var(--void-text);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
       overflow: hidden;
+      padding: 15px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 34s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
+      gap: 32px;
+      padding-right: 32px;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+    }
+
+    .marquee-dot {
+      color: var(--rev-pink);
+      font-size: 0.85rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Barra de cabeçalho de seção */
+    .section-band-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .dark .section-band-head {
+      border-bottom-color: var(--line-dark);
+    }
+
+    /* 2. SOBRE */
+    .about {
+      padding: 88px 0;
+      background: var(--paper);
     }
 
     .about-grid {
       display: grid;
-      grid-template-columns: 0.8fr 1.4fr;
+      grid-template-columns: 0.65fr 1.35fr;
       gap: 48px;
       align-items: start;
-      border-top: 1px solid var(--border-light);
-      padding-top: 64px;
     }
 
     .about h2 {
-      font-size: clamp(2.8rem, 5vw, 4rem);
+      font-size: clamp(3.4rem, 6vw, 5.2rem);
+      color: var(--ink);
     }
 
-    .about-text {
-      font-size: clamp(1.15rem, 2vw, 1.4rem);
-      line-height: 1.6;
-      color: var(--text-dark);
-      padding-left: 36px;
-      border-left: 1px solid var(--border-light);
+    .about-copy {
+      font-size: clamp(1.3rem, 2.5vw, 1.95rem);
+      line-height: 1.48;
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
 
-    .case-grid {
+    .mark-highlight {
+      background: linear-gradient(transparent 58%, var(--rev-yellow) 58%, var(--rev-yellow) 94%, transparent 94%);
+      padding: 0 2px;
+    }
+
+    .about-strip {
+      margin-top: 44px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line-light);
+      border-left: 1px solid var(--line-light);
     }
 
-    .case-grid.reverse {
-      grid-template-columns: 0.95fr 1.05fr;
+    .about-cell {
+      padding: 18px 20px;
+      border-right: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
     }
 
-    .case h2 {
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
-      margin-bottom: 32px;
-    }
-
-    .case-block {
-      margin-bottom: 22px;
-    }
-
-    .case-block strong {
+    .about-cell .mono {
+      color: var(--cherry);
       display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
       margin-bottom: 6px;
     }
 
-    .dark .case-block strong {
-      color: #D48A92;
+    .about-cell p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
     }
 
-    .case-block p {
-      color: var(--text-muted);
-      font-size: 1rem;
+    /* 3. CASE MON (escuro) */
+    .case-mon {
+      background: var(--void);
+      color: var(--void-text);
+      padding: 96px 0;
     }
 
-    .dark .case-block p {
-      color: var(--text-light-muted);
+    .case-mon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 56px;
+      align-items: start;
     }
 
-    .tags {
+    .case-title {
+      font-size: clamp(3.8rem, 7.5vw, 6.2rem);
+      margin-bottom: 28px;
+      line-height: 1.05;
+    }
+
+    .case-rows {
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .case-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line-dark);
+      align-items: baseline;
+    }
+
+    .case-row-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rev-pink);
+    }
+
+    .case-row p {
+      font-size: 1.04rem;
+      color: var(--void-text);
+      line-height: 1.55;
+    }
+
+    .pill-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 28px;
     }
 
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 500;
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 6px 12px;
-      border: 1px solid var(--border-light);
-      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      color: var(--void-muted);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .dark .tag {
-      border-color: var(--border-dark);
-      color: var(--text-light-muted);
+    .pill:hover {
+      background: var(--rev-pink);
+      border-color: var(--rev-pink);
+      color: var(--ink);
     }
 
-    .case-media {
-      background-color: var(--surface-dark);
-      border: 1px solid var(--border-dark);
-      aspect-ratio: 4 / 4.2;
-      overflow: hidden;
+    .mon-frame {
+      aspect-ratio: 4 / 4.6;
+      box-shadow: 10px 10px 0 var(--cherry);
+    }
+
+    /* 4. CASE GRUPO RBS (página de revisão azul) */
+    .case-rbs {
+      background: var(--blue-page);
+      color: var(--ink);
+      padding: 96px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .case-rbs .case-rows {
+      border-top-color: var(--line-light);
+    }
+
+    .case-rbs .case-row {
+      border-bottom-color: var(--line-light);
+    }
+
+    .case-rbs .case-row-label {
+      color: var(--cherry);
+    }
+
+    .case-rbs .case-row p {
+      color: var(--ink);
+    }
+
+    .case-rbs-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* Card interativo de fluxo operacional */
+    .ops-sheet {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 32px 28px;
+    }
+
+    .ops-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .ops-pipeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ops-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px dashed rgba(17, 16, 14, 0.25);
+    }
+
+    .ops-step:last-of-type {
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .ops-step-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ops-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-light-muted);
-      font-size: 0.78rem;
+      background: var(--blue-page);
+    }
+
+    .ops-name {
+      font-weight: 500;
+      font-size: 0.96rem;
+    }
+
+    .ops-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .decision-wrap {
+      margin-top: 22px;
+    }
+
+    .decision-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink-soft);
+    }
+
+    .decision-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .decision-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      text-align: center;
-      padding: 24px;
+      padding: 11px 8px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.14s ease;
     }
 
-    .flow-card {
-      background-color: var(--surface-light);
-      border: 1px solid var(--border-light);
-      padding: 36px 28px;
+    .decision-btn.is-active[data-mode="manter"] {
+      background: var(--rev-green);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-1px, -1px);
     }
 
-    .flow-step {
+    .decision-btn.is-active[data-mode="mudar"] {
+      background: var(--rev-yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-1px, -1px);
+    }
+
+    .decision-btn.is-active[data-mode="retirar"] {
+      background: var(--rev-pink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-1px, -1px);
+    }
+
+    .decision-status {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      padding: 10px 12px;
+      border-left: 3px solid var(--ink);
+      background: rgba(17, 16, 14, 0.04);
+    }
+
+    /* 5. REPERTÓRIO VISUAL */
+    .repertoire {
+      padding: 96px 0;
+      background: var(--paper);
+    }
+
+    .rep-top {
       display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border-light);
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 36px;
     }
 
-    .flow-step:last-child {
-      border-bottom: none;
+    .rep-top h2 {
+      font-size: clamp(3.4rem, 6.5vw, 5.4rem);
+      color: var(--ink);
     }
 
-    .flow-num {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      min-width: 28px;
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 40px;
     }
 
-    .flow-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-light);
+      color: var(--ink-soft);
+      background: transparent;
+      transition: all 0.2s ease;
     }
 
-    .rep-header {
-      margin-bottom: 48px;
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
     }
 
-    .rep-header h2 {
-      font-size: clamp(2.8rem, 5vw, 4.2rem);
+    .filter-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
     }
 
     .rep-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 36px 28px;
     }
 
     .rep-card {
       display: flex;
       flex-direction: column;
+      border-top: 1px solid var(--ink);
+      padding-top: 14px;
+      transition: transform 0.25s ease;
     }
 
-    .rep-num {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+    .rep-card.is-hidden {
+      display: none;
     }
 
-    .rep-img {
-      aspect-ratio: 4 / 3;
-      background-color: var(--surface-light);
-      border: 1px solid var(--border-light);
-      overflow: hidden;
-      margin-bottom: 16px;
+    .rep-card-head {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .rep-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(17, 16, 14, 0.35);
+      display: inline-block;
+    }
+
+    .rep-frame {
+      aspect-ratio: 4 / 3;
+      margin-bottom: 16px;
     }
 
     .rep-card h3 {
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--cherry);
       margin-bottom: 8px;
     }
 
     .rep-card p {
       font-size: 0.94rem;
-      color: var(--text-muted);
+      color: var(--ink-soft);
       line-height: 1.55;
     }
 
+    /* 6. CONTATO (Créditos finais) */
     .contact {
-      padding: 112px 0 64px;
+      background: var(--void);
+      color: var(--void-text);
+      padding: 104px 0 40px;
     }
 
     .contact h2 {
-      font-size: clamp(3.2rem, 6vw, 5rem);
-      margin-bottom: 36px;
+      font-size: clamp(3.8rem, 8.5vw, 6.8rem);
+      margin: 14px 0 48px;
+      line-height: 1.05;
     }
 
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .contact-list {
+      border-top: 1px solid var(--line-dark);
       margin-bottom: 72px;
     }
 
-    .contact-links a {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--text-light);
-      border-bottom: 1px solid var(--border-dark);
-      padding-bottom: 10px;
-      max-width: 460px;
-      transition: color 0.2s ease, border-color 0.2s ease;
+    .contact-row {
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line-dark);
+      transition: padding-left 0.2s ease, border-color 0.2s ease;
     }
 
-    .contact-links a:hover {
-      color: #D48A92;
-      border-color: #D48A92;
+    .contact-row:hover {
+      padding-left: 8px;
+      border-bottom-color: var(--rev-pink);
     }
 
-    .footer-meta {
-      font-size: 0.75rem;
+    .contact-key {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--void-muted);
+    }
+
+    .contact-val {
+      font-size: clamp(1rem, 2.2vw, 1.45rem);
+      font-weight: 400;
+      word-break: break-word;
+    }
+
+    .contact-action {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-light-muted);
-      border-top: 1px solid var(--border-dark);
-      padding-top: 24px;
+      padding: 8px 16px;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      color: var(--void-text);
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    @media (max-width: 900px) {
+    .contact-action:hover,
+    .contact-action.is-copied {
+      background: var(--rev-pink);
+      border-color: var(--rev-pink);
+      color: var(--ink);
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
+      color: var(--void-muted);
+    }
+
+    .back-top {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--void-text);
+      border-bottom: 1px solid var(--void-text);
+      padding-bottom: 2px;
+    }
+
+    /* Animações sutis de entrada */
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsivo */
+    @media (max-width: 980px) {
       .hero-grid,
       .about-grid,
-      .case-grid,
-      .case-grid.reverse {
+      .case-mon-grid,
+      .case-rbs-grid {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 40px;
       }
 
-      .about-text {
-        padding-left: 0;
-        border-left: none;
+      .hero-photo-wrap {
+        justify-self: start;
+        max-width: 380px;
       }
 
       .rep-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      nav {
-        gap: 14px;
+      .desktop-nav {
+        display: none;
       }
 
-      nav a:not(:last-child):not(:nth-child(2)):not(:nth-child(3)) {
-        display: none;
+      .menu-btn {
+        display: inline-flex;
       }
     }
 
-    @media (max-width: 600px) {
-      section {
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .live-clock {
+        display: none;
+      }
+
+      .hero {
+        padding: 20px 0 56px;
+      }
+
+      .hero-meta-bar {
+        margin-bottom: 28px;
+      }
+
+      .about,
+      .case-mon,
+      .case-rbs,
+      .repertoire {
         padding: 68px 0;
+      }
+
+      .about-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .case-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 18px 0;
       }
 
       .rep-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        min-height: auto;
-        padding: 48px 0 64px;
+      .contact {
+        padding: 76px 0 36px;
+      }
+
+      .contact-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .contact-action {
+        width: fit-content;
+      }
+
+      .hero-frame {
+        box-shadow: 8px 8px 0 var(--paper-deep), 8px 8px 0 1px var(--ink);
+      }
+
+      .ops-sheet {
+        padding: 24px 20px;
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      .mon-frame {
+        box-shadow: 7px 7px 0 var(--cherry);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+      }
+      .js-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
 </head>
 <body>
 
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- CABEÇALHO -->
   <header>
     <div class="container nav-inner">
-      <a href="#topo" class="nav-brand">Mariana Dias Ferreira</a>
-      <nav>
+      <div class="nav-left">
+        <a href="#topo" class="brand-mark">MDF</a>
+        <span class="mono live-clock" id="poaClock">POA — --:--</span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
         <a href="#sobre">Sobre</a>
         <a href="#mon">MON</a>
         <a href="#rbs">RBS</a>
         <a href="#repertorio">Repertório</a>
         <a href="#contato">Contato</a>
       </nav>
+
+      <button class="menu-btn" id="menuOpen" aria-label="Abrir menu" aria-expanded="false">
+        Menu +
+      </button>
     </div>
   </header>
 
+  <!-- MENU MOBILE -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="mono">Índice · 2026</span>
+      <button class="drawer-close" id="menuClose" aria-label="Fechar menu">Fechar ×</button>
+    </div>
+    <div class="drawer-links">
+      <a href="#sobre">Sobre <span>01</span></a>
+      <a href="#mon">Case MON <span>02</span></a>
+      <a href="#rbs">Grupo RBS <span>03</span></a>
+      <a href="#repertorio">Repertório <span>04</span></a>
+      <a href="#contato">Contato <span>05</span></a>
+    </div>
+    <div class="mono" style="color: var(--void-muted);">
+      Mariana Dias Ferreira · Porto Alegre, RS
+    </div>
+  </div>
+
+  <!-- 1. CAPA -->
   <section id="topo" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="label">Porto Alegre, RS</span>
-        <h1 class="display-title">Mariana Dias Ferreira</h1>
-        <div class="hero-rule"></div>
-        <p class="hero-sub">Operações de marca, projetos e direção criativa</p>
-      </div>
-      <div class="hero-photo">
-        <!-- Quando subir a foto na raiz do repositório, troque a linha abaixo por: <img src="capa.jpg" alt="Mariana Dias Ferreira"> -->
-        <span>capa.jpg</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre" class="about">
-    <div class="container about-grid">
-      <div>
-        <span class="label">01</span>
-        <h2 class="display-title">Sobre</h2>
-      </div>
-      <p class="about-text">
-        Uno processos, dados e repertório cultural para tirar ideias criativas do papel. Trabalho com marcas, mídia, moda e audiovisual, em Porto Alegre.
-      </p>
-    </div>
-  </section>
-
-  <section id="mon" class="dark case">
-    <div class="container case-grid">
-      <div>
-        <span class="label">Case 01 · Posicionamento e conteúdo</span>
-        <h2 class="display-title">MON</h2>
-
-        <div class="case-block">
-          <strong>Desafio</strong>
-          <p>Estruturar o posicionamento de uma consultoria de colaborações entre Brasil e Europa.</p>
-        </div>
-
-        <div class="case-block">
-          <strong>O que foi feito</strong>
-          <p>Mapeamento competitivo, SWOT e cinco pilares editoriais.</p>
-        </div>
-
-        <div class="case-block">
-          <strong>Desdobramento</strong>
-          <p>Instagram, LinkedIn, Substack e a ativação La Trama, em Barcelona.</p>
-        </div>
-
-        <div class="tags">
-          <span class="tag">Instagram</span>
-          <span class="tag">LinkedIn</span>
-          <span class="tag">Substack</span>
-          <span class="tag">La Trama · Barcelona</span>
-        </div>
-      </div>
-
-      <div class="case-media">
-        <!-- Troque por: <img src="case-mon.jpg" alt="Case MON Collective"> -->
-        <span>case-mon.jpg</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="rbs" class="case">
-    <div class="container case-grid reverse">
-      <div class="flow-card">
-        <span class="label">Fluxo operacional</span>
-        <div class="flow-step">
-          <span class="flow-num">01</span>
-          <span class="flow-title">Briefing</span>
-        </div>
-        <div class="flow-step">
-          <span class="flow-num">02</span>
-          <span class="flow-title">Alinhamento entre times</span>
-        </div>
-        <div class="flow-step">
-          <span class="flow-num">03</span>
-          <span class="flow-title">Acompanhamento de entregas</span>
-        </div>
-        <div class="flow-step">
-          <span class="flow-num">04</span>
-          <span class="flow-title">Relatório de performance</span>
-        </div>
-        <div class="tags">
-          <span class="tag">Manter</span>
-          <span class="tag">Mudar</span>
-          <span class="tag">Retirar</span>
-        </div>
-      </div>
-
-      <div>
-        <span class="label">Case 02 · Campanhas digitais</span>
-        <h2 class="display-title">Grupo RBS</h2>
-
-        <div class="case-block">
-          <strong>Desafio</strong>
-          <p>Conectar anunciantes às propriedades de entretenimento do grupo.</p>
-        </div>
-
-        <div class="case-block">
-          <strong>Meu papel</strong>
-          <p>Traduzir briefings, alinhar times e acompanhar as entregas.</p>
-        </div>
-
-        <div class="case-block">
-          <strong>Dados</strong>
-          <p>Relatórios de performance para decidir o que manter, mudar ou retirar.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="repertorio">
     <div class="container">
-      <div class="rep-header">
-        <span class="label">02 · Acervo selecionado</span>
-        <h2 class="display-title">Repertório visual</h2>
+      <div class="hero-meta-bar">
+        <span class="mono" style="color: var(--ink-soft);">Portfólio · Operações &amp; Repertório Visual</span>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="rev-strip" aria-hidden="true" title="Revisões de roteiro">
+            <span class="rev-chip" style="background: var(--rev-blue);"></span>
+            <span class="rev-chip" style="background: var(--rev-pink);"></span>
+            <span class="rev-chip" style="background: var(--rev-yellow);"></span>
+            <span class="rev-chip" style="background: var(--rev-green);"></span>
+            <span class="rev-chip" style="background: var(--cherry);"></span>
+          </div>
+          <span class="mono" style="color: var(--ink-soft);">Porto Alegre, RS</span>
+        </div>
       </div>
 
-      <div class="rep-grid">
-        <article class="rep-card">
-          <span class="rep-num">01</span>
-          <div class="rep-img">
-            <!-- <img src="figurino.jpg" alt="Figurino"> -->
-            <span>figurino.jpg</span>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Edição 2026</span>
+          <h1 class="script-title">Mariana Dias Ferreira</h1>
+          <div class="hero-rule"></div>
+          <p class="hero-sub">Operações de marca, projetos e direção criativa</p>
+          <div class="hero-actions">
+            <a href="#mon" class="btn btn-primary">Ver cases ↓</a>
+            <a href="#contato" class="btn btn-ghost">Contato ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <div class="frame hero-frame" data-slot="CAPA · capa.jpg">
+            <img src="capa.jpg" alt="Mariana Dias Ferreira" />
+          </div>
+          <div class="frame-meta">
+            <span>Frame 00</span>
+            <span>Retrato / Capa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA CONTÍNUA -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Operações de marca</span><span class="marquee-dot">✦</span>
+        <span>Projetos</span><span class="marquee-dot">✦</span>
+        <span>Direção criativa</span><span class="marquee-dot">✦</span>
+        <span>MON</span><span class="marquee-dot">✦</span>
+        <span>Grupo RBS</span><span class="marquee-dot">✦</span>
+        <span>Figurino</span><span class="marquee-dot">✦</span>
+        <span>Pesquisa</span><span class="marquee-dot">✦</span>
+        <span>Cineclube do Terror</span><span class="marquee-dot">✦</span>
+        <span>Desaparecer</span><span class="marquee-dot">✦</span>
+        <span>Nars</span><span class="marquee-dot">✦</span>
+      </div>
+      <div class="marquee-group">
+        <span>Operações de marca</span><span class="marquee-dot">✦</span>
+        <span>Projetos</span><span class="marquee-dot">✦</span>
+        <span>Direção criativa</span><span class="marquee-dot">✦</span>
+        <span>MON</span><span class="marquee-dot">✦</span>
+        <span>Grupo RBS</span><span class="marquee-dot">✦</span>
+        <span>Figurino</span><span class="marquee-dot">✦</span>
+        <span>Pesquisa</span><span class="marquee-dot">✦</span>
+        <span>Cineclube do Terror</span><span class="marquee-dot">✦</span>
+        <span>Desaparecer</span><span class="marquee-dot">✦</span>
+        <span>Nars</span><span class="marquee-dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SOBRE -->
+  <section id="sobre" class="about">
+    <div class="container">
+      <div class="section-band-head reveal">
+        <span class="eyebrow">Cena 01</span>
+        <span class="mono" style="color: var(--ink-soft);">Abertura · Perfil</span>
+      </div>
+
+      <div class="about-grid reveal">
+        <div>
+          <h2 class="script-title">Sobre</h2>
+        </div>
+
+        <div>
+          <p class="about-copy">
+            Uno <span class="mark-highlight">processos, dados e repertório cultural</span> para tirar ideias criativas do papel. Trabalho com marcas, mídia, moda e audiovisual, em Porto Alegre.
+          </p>
+
+          <div class="about-strip">
+            <div class="about-cell">
+              <span class="mono">01 / Frentes</span>
+              <p>Marcas e mídia</p>
+            </div>
+            <div class="about-cell">
+              <span class="mono">02 / Repertório</span>
+              <p>Moda e audiovisual</p>
+            </div>
+            <div class="about-cell">
+              <span class="mono">03 / Base</span>
+              <p>Porto Alegre, RS</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CASE MON -->
+  <section id="mon" class="case-mon dark">
+    <div class="container">
+      <div class="section-band-head reveal">
+        <span class="eyebrow">Case 01</span>
+        <span class="mono" style="color: var(--void-muted);">Posicionamento e conteúdo</span>
+      </div>
+
+      <div class="case-mon-grid">
+        <div class="reveal">
+          <h2 class="script-title case-title">MON</h2>
+
+          <div class="case-rows">
+            <div class="case-row">
+              <span class="case-row-label">01 · Desafio</span>
+              <p>Estruturar o posicionamento de uma consultoria de colaborações entre Brasil e Europa.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label">02 · O que foi feito</span>
+              <p>Mapeamento competitivo, SWOT e cinco pilares editoriais.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label">03 · Desdobramento</span>
+              <p>Instagram, LinkedIn, Substack e a ativação La Trama, em Barcelona.</p>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            <span class="pill">Instagram</span>
+            <span class="pill">LinkedIn</span>
+            <span class="pill">Substack</span>
+            <span class="pill">La Trama · Barcelona</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="frame mon-frame" data-slot="MON · case-mon.jpg">
+            <img src="case-mon.jpg" alt="Case MON posicionamento e conteúdo" />
+          </div>
+          <div class="frame-meta">
+            <span>Anexo 01</span>
+            <span>Brasil — Europa / Barcelona</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CASE GRUPO RBS -->
+  <section id="rbs" class="case-rbs">
+    <div class="container">
+      <div class="section-band-head reveal">
+        <span class="eyebrow">Case 02 · Página Azul</span>
+        <span class="mono" style="color: var(--ink-soft);">Campanhas digitais</span>
+      </div>
+
+      <div class="case-rbs-grid">
+        <div class="ops-sheet reveal">
+          <div class="ops-sheet-head">
+            <span class="mono" style="color: var(--cherry);">Esquema de operação</span>
+            <span class="mono" style="color: var(--ink-soft);">01 → 04</span>
+          </div>
+
+          <div class="ops-pipeline">
+            <div class="ops-step">
+              <div class="ops-step-left">
+                <span class="ops-num">01</span>
+                <span class="ops-name">Tradução de briefings</span>
+              </div>
+              <span class="ops-arrow">↘</span>
+            </div>
+            <div class="ops-step">
+              <div class="ops-step-left">
+                <span class="ops-num">02</span>
+                <span class="ops-name">Alinhamento entre times</span>
+              </div>
+              <span class="ops-arrow">↘</span>
+            </div>
+            <div class="ops-step">
+              <div class="ops-step-left">
+                <span class="ops-num">03</span>
+                <span class="ops-name">Acompanhamento das entregas</span>
+              </div>
+              <span class="ops-arrow">↘</span>
+            </div>
+            <div class="ops-step">
+              <div class="ops-step-left">
+                <span class="ops-num">04</span>
+                <span class="ops-name">Relatórios de performance</span>
+              </div>
+              <span class="ops-arrow">●</span>
+            </div>
+          </div>
+
+          <div class="decision-wrap">
+            <span class="mono decision-label">Leitura de dados · Decisão</span>
+            <div class="decision-tabs" role="tablist" aria-label="Decisões baseadas em dados">
+              <button class="decision-btn is-active" data-mode="manter" type="button">Manter</button>
+              <button class="decision-btn" data-mode="mudar" type="button">Mudar</button>
+              <button class="decision-btn" data-mode="retirar" type="button">Retirar</button>
+            </div>
+            <div class="decision-status" id="decisionStatus">
+              Critério ativo: <strong>Manter</strong> — decisão orientada pelos relatórios de performance.
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h2 class="script-title case-title">Grupo RBS</h2>
+
+          <div class="case-rows">
+            <div class="case-row">
+              <span class="case-row-label">01 · Desafio</span>
+              <p>Conectar anunciantes às propriedades de entretenimento do grupo.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label">02 · Meu papel</span>
+              <p>Traduzir briefings, alinhar times e acompanhar as entregas.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label">03 · Dados</span>
+              <p>Relatórios de performance para decidir o que manter, mudar ou retirar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. REPERTÓRIO VISUAL -->
+  <section id="repertorio" class="repertoire">
+    <div class="container">
+      <div class="section-band-head reveal">
+        <span class="eyebrow">Cena 02</span>
+        <span class="mono" style="color: var(--ink-soft);">Prancha de contato · 06 categorias</span>
+      </div>
+
+      <div class="rep-top reveal">
+        <h2 class="script-title">Repertório visual</h2>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filtrar repertório">
+        <button class="filter-btn is-active" data-filter="todos" type="button">Todos (06)</button>
+        <button class="filter-btn" data-filter="figurino" type="button">Figurino</button>
+        <button class="filter-btn" data-filter="pesquisa" type="button">Pesquisa</button>
+        <button class="filter-btn" data-filter="arte" type="button">Arte &amp; cinema</button>
+        <button class="filter-btn" data-filter="direcao" type="button">Direção</button>
+        <button class="filter-btn" data-filter="publicidade" type="button">Publicidade</button>
+        <button class="filter-btn" data-filter="conteudo" type="button">Conteúdo</button>
+      </div>
+
+      <div class="rep-grid" id="repGrid">
+        <article class="rep-card reveal" data-cat="figurino">
+          <div class="rep-card-head">
+            <span class="mono">Frame 01</span>
+            <span class="rep-dot" style="background: var(--rev-pink);"></span>
+          </div>
+          <div class="frame rep-frame" data-slot="figurino.jpg">
+            <img src="figurino.jpg" alt="Figurino" />
           </div>
           <h3>Figurino</h3>
           <p>Afonso Antunes, Paola Kirst, Pedro Cassel, "Pessoas são Prédios", "Que Será, Será", editorial para Amplo, ensaios com Sara de Abreu e Vitória Greff.</p>
         </article>
 
-        <article class="rep-card">
-          <span class="rep-num">02</span>
-          <div class="rep-img">
-            <!-- <img src="pesquisa.jpg" alt="Pesquisa"> -->
-            <span>pesquisa.jpg</span>
+        <article class="rep-card reveal" data-cat="pesquisa">
+          <div class="rep-card-head">
+            <span class="mono">Frame 02</span>
+            <span class="rep-dot" style="background: var(--rev-buff);"></span>
+          </div>
+          <div class="frame rep-frame" data-slot="pesquisa.jpg">
+            <img src="pesquisa.jpg" alt="Pesquisa de moda histórica" />
           </div>
           <h3>Pesquisa</h3>
           <p>Moda histórica para o Museu Júlio de Castilhos.</p>
         </article>
 
-        <article class="rep-card">
-          <span class="rep-num">03</span>
-          <div class="rep-img">
-            <!-- <img src="cineclube-mon.jpg" alt="Arte, cinema e social media"> -->
-            <span>cineclube-mon.jpg</span>
+        <article class="rep-card reveal" data-cat="arte">
+          <div class="rep-card-head">
+            <span class="mono">Frame 03</span>
+            <span class="rep-dot" style="background: var(--cherry);"></span>
+          </div>
+          <div class="frame rep-frame" data-slot="cineclube-mon.jpg">
+            <img src="cineclube-mon.jpg" alt="Arte, cinema e social media" />
           </div>
           <h3>Arte, cinema e social media</h3>
           <p>Cineclube do Terror, com atuação em imprensa no Festival de Gramado (2023), e MON.</p>
         </article>
 
-        <article class="rep-card">
-          <span class="rep-num">04</span>
-          <div class="rep-img">
-            <!-- <img src="desaparecer.jpg" alt="Filme Desaparecer"> -->
-            <span>Desaparecer · 2019</span>
+        <article class="rep-card reveal" data-cat="direcao">
+          <div class="rep-card-head">
+            <span class="mono">Frame 04</span>
+            <span class="rep-dot" style="background: var(--rev-blue);"></span>
+          </div>
+          <div class="frame rep-frame" data-slot="desaparecer.jpg">
+            <img src="desaparecer.jpg" alt="Desaparecer — Cine Esquema Novo 2019" />
           </div>
           <h3>Direção</h3>
           <p>"Desaparecer", estreia na direção, Cine Esquema Novo (2019).</p>
         </article>
 
-        <article class="rep-card">
-          <span class="rep-num">05</span>
-          <div class="rep-img">
-            <!-- <img src="publicidade.jpg" alt="Publicidade"> -->
-            <span>Unimed · Expointer</span>
+        <article class="rep-card reveal" data-cat="publicidade">
+          <div class="rep-card-head">
+            <span class="mono">Frame 05</span>
+            <span class="rep-dot" style="background: var(--rev-yellow);"></span>
+          </div>
+          <div class="frame rep-frame" data-slot="publicidade.jpg">
+            <img src="publicidade.jpg" alt="Publicidade — Unimed e Expointer" />
           </div>
           <h3>Publicidade</h3>
           <p>"Bicicleta" (Unimed), Profissionais do Ano Sul 2021; "Superar é da nossa natureza" (Expointer), bronze no Salão ARP 2024.</p>
         </article>
 
-        <article class="rep-card">
-          <span class="rep-num">06</span>
-          <div class="rep-img">
-            <!-- <img src="nars.jpg" alt="Criação de conteúdo Nars"> -->
-            <span>nars.jpg</span>
+        <article class="rep-card reveal" data-cat="conteudo">
+          <div class="rep-card-head">
+            <span class="mono">Frame 06</span>
+            <span class="rep-dot" style="background: var(--rev-green);"></span>
+          </div>
+          <div class="frame rep-frame" data-slot="nars.jpg">
+            <img src="nars.jpg" alt="Criação de conteúdo — Nars" />
           </div>
           <h3>Criação de conteúdo</h3>
           <p>Nars, Top 3 em Melhor Conteúdo Digital Brasileiro (2025).</p>
@@ -658,22 +1542,172 @@
     </div>
   </section>
 
-  <section id="contato" class="dark contact">
+  <!-- 6. CONTATO -->
+  <section id="contato" class="contact dark">
     <div class="container">
-      <span class="label">Contato</span>
-      <h2 class="display-title">Vamos conversar?</h2>
+      <span class="eyebrow">Créditos finais</span>
+      <h2 class="script-title">Vamos conversar?</h2>
 
-      <div class="contact-links">
-        <a href="mailto:amarianadiasferreira@gmail.com">amarianadiasferreira@gmail.com</a>
-        <a href="https://linkedin.com/in/amarianadiasferreira" target="_blank" rel="noopener">linkedin.com/in/amarianadiasferreira</a>
-        <a href="[inserir link]" target="_blank" rel="noopener">CV completo (ATS) ↗</a>
+      <div class="contact-list reveal">
+        <div class="contact-row">
+          <span class="contact-key">E-mail</span>
+          <a href="mailto:amarianadiasferreira@gmail.com" class="contact-val">amarianadiasferreira@gmail.com</a>
+          <button class="contact-action" id="copyEmail" type="button" data-email="amarianadiasferreira@gmail.com">
+            Copiar
+          </button>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-key">LinkedIn</span>
+          <a href="https://linkedin.com/in/amarianadiasferreira" target="_blank" rel="noopener" class="contact-val">linkedin.com/in/amarianadiasferreira</a>
+          <a href="https://linkedin.com/in/amarianadiasferreira" target="_blank" rel="noopener" class="contact-action">Abrir ↗</a>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-key">Currículo</span>
+          <a href="[inserir link]" target="_blank" rel="noopener" class="contact-val">CV completo (ATS)</a>
+          <a href="[inserir link]" target="_blank" rel="noopener" class="contact-action">PDF ↗</a>
+        </div>
       </div>
 
-      <div class="footer-meta">
-        © 2026 Mariana Dias Ferreira · Porto Alegre, RS
+      <div class="footer-bar">
+        <span class="mono">© 2026 Mariana Dias Ferreira · Porto Alegre, RS</span>
+        <a href="#topo" class="back-top">Voltar ao topo ↑</a>
       </div>
     </div>
   </section>
+
+  <script>
+    document.documentElement.classList.add('js-ready');
+
+    // Barra de progresso no scroll
+    const progressBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Relógio ao vivo de Porto Alegre
+    const clockEl = document.getElementById('poaClock');
+    function updateClock() {
+      try {
+        const now = new Date();
+        const time = new Intl.DateTimeFormat('pt-BR', {
+          timeZone: 'America/Sao_Paulo',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(now);
+        clockEl.textContent = `POA — ${time}`;
+      } catch (e) {
+        clockEl.textContent = 'POA · RS';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Menu mobile em tela cheia
+    const menuOpen = document.getElementById('menuOpen');
+    const menuClose = document.getElementById('menuClose');
+    const drawer = document.getElementById('mobileDrawer');
+
+    function setDrawer(open) {
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      menuOpen.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    menuOpen.addEventListener('click', () => setDrawer(true));
+    menuClose.addEventListener('click', () => setDrawer(false));
+    drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+
+    // Ativação automática das imagens (mostra placeholder elegante se ainda não existir)
+    document.querySelectorAll('.frame img').forEach((img) => {
+      const frame = img.parentElement;
+      const markLoaded = () => frame.classList.add('has-img');
+      const markMissing = () => {
+        img.style.display = 'none';
+        frame.classList.remove('has-img');
+      };
+      if (img.complete) {
+        if (img.naturalWidth > 0) markLoaded();
+        else markMissing();
+      } else {
+        img.addEventListener('load', markLoaded);
+        img.addEventListener('error', markMissing);
+      }
+    });
+
+    // Abas interativas de decisão (Case Grupo RBS)
+    const decisionBtns = document.querySelectorAll('.decision-btn');
+    const decisionStatus = document.getElementById('decisionStatus');
+    const decisionText = {
+      manter: 'Critério ativo: <strong>Manter</strong> — decisão orientada pelos relatórios de performance.',
+      mudar: 'Critério ativo: <strong>Mudar</strong> — decisão orientada pelos relatórios de performance.',
+      retirar: 'Critério ativo: <strong>Retirar</strong> — decisão orientada pelos relatórios de performance.'
+    };
+    decisionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        decisionBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const mode = btn.dataset.mode;
+        decisionStatus.innerHTML = decisionText[mode];
+      });
+    });
+
+    // Filtros do Repertório Visual
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const repCards = document.querySelectorAll('.rep-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const filter = btn.dataset.filter;
+        repCards.forEach(card => {
+          const match = filter === 'todos' || card.dataset.cat === filter;
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    // Copiar e-mail
+    const copyBtn = document.getElementById('copyEmail');
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+      copyBtn.textContent = 'Copiado ✓';
+      copyBtn.classList.add('is-copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'Copiar';
+        copyBtn.classList.remove('is-copied');
+      }, 2200);
+    });
+
+    // Animação sutil ao rolar a página
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
