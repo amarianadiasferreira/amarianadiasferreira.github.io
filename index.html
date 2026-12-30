@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mariana Dias Ferreira — Operações de Marca, Projetos e Direção Criativa</title>
+  <title>Mariana Dias Ferreira — PMO, Operações de Marca e Repertório Visual</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -490,16 +490,16 @@
 
     .hero-rule {
       width: 100%;
-      max-width: 440px;
+      max-width: 520px;
       height: 1px;
       background: var(--ink);
       margin-bottom: 22px;
     }
 
     .hero-sub {
-      font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+      font-size: clamp(1.05rem, 1.9vw, 1.28rem);
       color: var(--ink-soft);
-      max-width: 470px;
+      max-width: 540px;
       margin-bottom: 34px;
       line-height: 1.5;
     }
@@ -534,7 +534,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 36s linear infinite;
+      animation: marquee 42s linear infinite;
     }
 
     .marquee-band:hover .marquee-track {
@@ -591,7 +591,7 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 0.65fr 1.35fr;
+      grid-template-columns: 0.62fr 1.38fr;
       gap: 48px;
       align-items: start;
     }
@@ -602,8 +602,8 @@
     }
 
     .about-copy {
-      font-size: clamp(1.3rem, 2.5vw, 1.95rem);
-      line-height: 1.48;
+      font-size: clamp(1.22rem, 2.25vw, 1.72rem);
+      line-height: 1.5;
       letter-spacing: -0.015em;
       color: var(--ink);
     }
@@ -622,7 +622,7 @@
     }
 
     .about-cell {
-      padding: 18px 20px;
+      padding: 20px;
       border-right: 1px solid var(--line-light);
       border-bottom: 1px solid var(--line-light);
     }
@@ -630,11 +630,12 @@
     .about-cell .mono {
       color: var(--cherry);
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .about-cell p {
       font-size: 0.92rem;
+      line-height: 1.5;
       color: var(--ink-soft);
     }
 
@@ -655,7 +656,7 @@
 
     .case-row {
       display: grid;
-      grid-template-columns: 160px 1fr;
+      grid-template-columns: 175px 1fr;
       gap: 20px;
       padding: 22px 0;
       border-bottom: 1px solid var(--line-light);
@@ -679,8 +680,8 @@
     }
 
     .case-row p {
-      font-size: 1.04rem;
-      line-height: 1.55;
+      font-size: 1.02rem;
+      line-height: 1.58;
       color: var(--ink);
     }
 
@@ -747,7 +748,7 @@
 
     .case-mon-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: 56px;
       align-items: start;
     }
@@ -823,6 +824,7 @@
       align-items: center;
       justify-content: center;
       background: var(--blue-page);
+      flex-shrink: 0;
     }
 
     .ops-name {
@@ -883,16 +885,43 @@
 
     .decision-status {
       margin-top: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      line-height: 1.5;
       color: var(--ink-soft);
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-left: 3px solid var(--ink);
       background: rgba(17, 16, 14, 0.04);
     }
 
-    /* 5. CASE NARS (noir / batom vermelho) */
+    .decision-status strong {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .ops-footnote {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-light);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .ops-footnote strong {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cherry);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* 5. CASE NARS (noir / execução e repertório visual) */
     .case-nars {
       background: var(--void);
       color: var(--void-text);
@@ -938,9 +967,9 @@
     }
 
     .rep-hint {
-      max-width: 320px;
+      max-width: 390px;
       color: var(--ink-soft);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       line-height: 1.5;
     }
 
@@ -982,7 +1011,7 @@
     }
 
     /* 2 colunas simétricas nas abas de 2 frames */
-    .rep-grid[data-active="cinema"],
+    .rep-grid[data-active="autorais"],
     .rep-grid[data-active="publicidade"] {
       grid-template-columns: repeat(2, 1fr);
       max-width: 880px;
@@ -997,7 +1026,7 @@
 
     .rep-grid[data-active="todos"] .rep-card[data-group="todos"],
     .rep-grid[data-active="figurino"] .rep-card[data-group="figurino"],
-    .rep-grid[data-active="cinema"] .rep-card[data-group="cinema"],
+    .rep-grid[data-active="autorais"] .rep-card[data-group="autorais"],
     .rep-grid[data-active="publicidade"] .rep-card[data-group="publicidade"] {
       display: flex;
       animation: cardIn 0.3s ease;
@@ -1096,7 +1125,7 @@
 
     .contact-row {
       display: grid;
-      grid-template-columns: 150px 1fr auto;
+      grid-template-columns: 165px 1fr auto;
       gap: 20px;
       align-items: center;
       padding: 24px 0;
@@ -1107,6 +1136,11 @@
     .contact-row:hover {
       padding-left: 8px;
       border-bottom-color: var(--nars-accent);
+    }
+
+    .contact-row-static:hover {
+      padding-left: 0;
+      border-bottom-color: var(--line-dark);
     }
 
     .contact-key {
@@ -1121,6 +1155,11 @@
       font-size: clamp(1rem, 2.2vw, 1.45rem);
       font-weight: 400;
       word-break: break-word;
+    }
+
+    .contact-val-muted {
+      font-size: clamp(0.96rem, 1.8vw, 1.18rem);
+      color: var(--void-muted);
     }
 
     .contact-action {
@@ -1242,7 +1281,7 @@
       }
 
       .rep-grid,
-      .rep-grid[data-active="cinema"],
+      .rep-grid[data-active="autorais"],
       .rep-grid[data-active="publicidade"] {
         grid-template-columns: 1fr;
       }
@@ -1343,7 +1382,7 @@
   <section id="topo" class="hero">
     <div class="container">
       <div class="hero-meta-bar">
-        <span class="mono" style="color: var(--ink-soft);">Portfólio · Operações &amp; Repertório Visual</span>
+        <span class="mono" style="color: var(--ink-soft);">Portfólio · PMO, Operações &amp; Repertório Visual</span>
         <div style="display:flex; align-items:center; gap:14px;">
           <div class="rev-strip" aria-hidden="true" title="Revisões de roteiro">
             <span class="rev-chip" style="background: var(--mon-pastel);"></span>
@@ -1361,7 +1400,7 @@
           <span class="eyebrow">Edição 2026</span>
           <h1 class="script-title">Mariana Dias Ferreira</h1>
           <div class="hero-rule"></div>
-          <p class="hero-sub">Operações de marca, projetos e direção criativa</p>
+          <p class="hero-sub">Operações de marca, gestão de projetos (PMO) e governança — com repertório visual</p>
           <div class="hero-actions">
             <a href="#mon" class="btn btn-primary">Ver cases ↓</a>
             <a href="#contato" class="btn btn-ghost">Contato ↗</a>
@@ -1385,30 +1424,40 @@
   <div class="marquee-band" aria-hidden="true">
     <div class="marquee-track">
       <div class="marquee-group">
-        <span>Operações de marca</span><span class="marquee-dot">✦</span>
-        <span>Projetos</span><span class="marquee-dot">✦</span>
-        <span>Direção criativa</span><span class="marquee-dot">✦</span>
-        <span>MON</span><span class="marquee-dot">✦</span>
-        <span>Grupo RBS</span><span class="marquee-dot">✦</span>
-        <span>Nars</span><span class="marquee-dot">✦</span>
-        <span>Figurino</span><span class="marquee-dot">✦</span>
-        <span>Cineclube do Terror</span><span class="marquee-dot">✦</span>
-        <span>Desaparecer</span><span class="marquee-dot">✦</span>
-        <span>Unimed</span><span class="marquee-dot">✦</span>
-        <span>Expointer</span><span class="marquee-dot">✦</span>
+        <span>PMO</span><span class="marquee-dot">✦</span>
+        <span>SOPs</span><span class="marquee-dot">✦</span>
+        <span>Sprints</span><span class="marquee-dot">✦</span>
+        <span>Pipelines</span><span class="marquee-dot">✦</span>
+        <span>Governança</span><span class="marquee-dot">✦</span>
+        <span>Looker Studio</span><span class="marquee-dot">✦</span>
+        <span>IA</span><span class="marquee-dot">✦</span>
+        <span>Repertório Visual</span><span class="marquee-dot">✦</span>
+        <span>PMO</span><span class="marquee-dot">✦</span>
+        <span>SOPs</span><span class="marquee-dot">✦</span>
+        <span>Sprints</span><span class="marquee-dot">✦</span>
+        <span>Pipelines</span><span class="marquee-dot">✦</span>
+        <span>Governança</span><span class="marquee-dot">✦</span>
+        <span>Looker Studio</span><span class="marquee-dot">✦</span>
+        <span>IA</span><span class="marquee-dot">✦</span>
+        <span>Repertório Visual</span><span class="marquee-dot">✦</span>
       </div>
       <div class="marquee-group">
-        <span>Operações de marca</span><span class="marquee-dot">✦</span>
-        <span>Projetos</span><span class="marquee-dot">✦</span>
-        <span>Direção criativa</span><span class="marquee-dot">✦</span>
-        <span>MON</span><span class="marquee-dot">✦</span>
-        <span>Grupo RBS</span><span class="marquee-dot">✦</span>
-        <span>Nars</span><span class="marquee-dot">✦</span>
-        <span>Figurino</span><span class="marquee-dot">✦</span>
-        <span>Cineclube do Terror</span><span class="marquee-dot">✦</span>
-        <span>Desaparecer</span><span class="marquee-dot">✦</span>
-        <span>Unimed</span><span class="marquee-dot">✦</span>
-        <span>Expointer</span><span class="marquee-dot">✦</span>
+        <span>PMO</span><span class="marquee-dot">✦</span>
+        <span>SOPs</span><span class="marquee-dot">✦</span>
+        <span>Sprints</span><span class="marquee-dot">✦</span>
+        <span>Pipelines</span><span class="marquee-dot">✦</span>
+        <span>Governança</span><span class="marquee-dot">✦</span>
+        <span>Looker Studio</span><span class="marquee-dot">✦</span>
+        <span>IA</span><span class="marquee-dot">✦</span>
+        <span>Repertório Visual</span><span class="marquee-dot">✦</span>
+        <span>PMO</span><span class="marquee-dot">✦</span>
+        <span>SOPs</span><span class="marquee-dot">✦</span>
+        <span>Sprints</span><span class="marquee-dot">✦</span>
+        <span>Pipelines</span><span class="marquee-dot">✦</span>
+        <span>Governança</span><span class="marquee-dot">✦</span>
+        <span>Looker Studio</span><span class="marquee-dot">✦</span>
+        <span>IA</span><span class="marquee-dot">✦</span>
+        <span>Repertório Visual</span><span class="marquee-dot">✦</span>
       </div>
     </div>
   </div>
@@ -1428,21 +1477,21 @@
 
         <div>
           <p class="about-copy">
-            Uno <span class="mark-highlight">processos, dados e repertório cultural</span> para tirar ideias criativas do papel. Trabalho com marcas, mídia, moda e audiovisual, em Porto Alegre.
+            Estruturo <span class="mark-highlight">processos, governança e dados</span> para que projetos criativos saiam do papel com prazo e previsibilidade — e trago repertório visual de moda e audiovisual como diferencial na interface com quem cria. Mais de 7 anos entre marcas, mídia e cultura, em Porto Alegre.
           </p>
 
           <div class="about-strip">
             <div class="about-cell">
-              <span class="mono">01 / Frentes</span>
-              <p>Marcas e mídia</p>
+              <span class="mono">01 / Processos &amp; PMO</span>
+              <p>SOPs, sprints, pipelines e controle de dependências</p>
             </div>
             <div class="about-cell">
-              <span class="mono">02 / Repertório</span>
-              <p>Moda e audiovisual</p>
+              <span class="mono">02 / Governança &amp; Dados</span>
+              <p>PIs, homologação contratual, TRE 2024, ANCINE e Looker Studio</p>
             </div>
             <div class="about-cell">
-              <span class="mono">03 / Base</span>
-              <p>Porto Alegre, RS</p>
+              <span class="mono">03 / Repertório Visual</span>
+              <p>Cinema, direção e figurino</p>
             </div>
           </div>
         </div>
@@ -1455,7 +1504,7 @@
     <div class="container">
       <div class="section-band-head reveal">
         <span class="eyebrow">Case 01 · Estratégia e Operação</span>
-        <span class="mono" style="color: #3F2422;">Posicionamento e conteúdo</span>
+        <span class="mono" style="color: #3F2422;">Posicionamento e operação criativa</span>
       </div>
 
       <div class="case-mon-grid">
@@ -1465,29 +1514,29 @@
           <div class="case-rows">
             <div class="case-row">
               <span class="case-row-label">01 · Desafio</span>
-              <p>Estruturar o posicionamento de uma consultoria de colaborações entre Brasil e Europa.</p>
+              <p>Estruturar o posicionamento digital e a operação criativa de uma consultoria de colaborações entre Brasil e Europa.</p>
             </div>
             <div class="case-row">
-              <span class="case-row-label">02 · O que foi feito</span>
-              <p>Mapeamento competitivo, SWOT e cinco pilares editoriais.</p>
+              <span class="case-row-label">02 · Operação &amp; Estratégia</span>
+              <p>Documentação de processos (SOPs), controle de pipelines internos e externos, sprints e prazos — somados a mapeamento competitivo, SWOT e cinco pilares editoriais.</p>
             </div>
             <div class="case-row">
               <span class="case-row-label">03 · Desdobramento</span>
-              <p>Instagram, LinkedIn, Substack e a ativação La Trama, em Barcelona.</p>
+              <p>Operação editorial multicanal (Instagram, LinkedIn e Substack), insumos para propostas comerciais e execução da ativação La Trama, em Barcelona.</p>
             </div>
           </div>
 
           <div class="pill-row">
-            <span class="pill">Instagram</span>
-            <span class="pill">LinkedIn</span>
-            <span class="pill">Substack</span>
+            <span class="pill">SOPs &amp; Pipelines</span>
+            <span class="pill">Sprints</span>
+            <span class="pill">Posicionamento</span>
             <span class="pill">La Trama · Barcelona</span>
           </div>
         </div>
 
         <div class="reveal">
           <div class="frame mon-frame" data-slot="MON · case-mon.jpg">
-            <img src="case-mon.jpg" alt="Case MON posicionamento e conteúdo" />
+            <img src="case-mon.jpg" alt="Case MON — operação criativa e posicionamento" />
           </div>
           <div class="frame-meta">
             <span>Anexo 01</span>
@@ -1517,7 +1566,7 @@
             <div class="ops-step">
               <div class="ops-step-left">
                 <span class="ops-num">01</span>
-                <span class="ops-name">Tradução de briefings</span>
+                <span class="ops-name">Briefing &amp; PI</span>
               </div>
               <span class="ops-arrow">↘</span>
             </div>
@@ -1531,14 +1580,14 @@
             <div class="ops-step">
               <div class="ops-step-left">
                 <span class="ops-num">03</span>
-                <span class="ops-name">Acompanhamento das entregas</span>
+                <span class="ops-name">Entregas &amp; QA</span>
               </div>
               <span class="ops-arrow">↘</span>
             </div>
             <div class="ops-step">
               <div class="ops-step-left">
                 <span class="ops-num">04</span>
-                <span class="ops-name">Relatórios de performance</span>
+                <span class="ops-name">Relatório no Looker Studio</span>
               </div>
               <span class="ops-arrow">●</span>
             </div>
@@ -1552,8 +1601,13 @@
               <button class="decision-btn" data-mode="retirar" type="button">Retirar</button>
             </div>
             <div class="decision-status" id="decisionStatus">
-              Critério ativo: <strong>Manter</strong> — decisão orientada pelos relatórios de performance.
+              <strong>Manter:</strong> formatos nativos e narrativas com maior retenção e engajamento para replicar em novas ondas.
             </div>
+          </div>
+
+          <div class="ops-footnote">
+            <strong>Também no Grupo RBS (2024)</strong>
+            Operação de mídia eleitoral por 5 meses sob normas do TRE, na interface entre partidos e jurídico.
           </div>
         </div>
 
@@ -1563,15 +1617,15 @@
           <div class="case-rows">
             <div class="case-row">
               <span class="case-row-label">01 · Desafio</span>
-              <p>Conectar anunciantes às propriedades de entretenimento do grupo.</p>
+              <p>Conectar anunciantes e contas estratégicas (key accounts) às propriedades de entretenimento do grupo (Rede Atlântida, Pretinho Básico e Bola nas Costas) em grandes eventos como Planeta Atlântida 2026 e Expointer 2025.</p>
             </div>
             <div class="case-row">
               <span class="case-row-label">02 · Meu papel</span>
-              <p>Traduzir briefings, alinhar times e acompanhar as entregas.</p>
+              <p>Traduzir briefings entre comercial, agências e editorial, gerir Pedidos de Inserção (PIs) e fazer controle de qualidade (QA) das entregas ponta a ponta.</p>
             </div>
             <div class="case-row">
               <span class="case-row-label">03 · Dados</span>
-              <p>Relatórios de performance para decidir o que manter, mudar ou retirar.</p>
+              <p>Relatórios de KPIs e pós-venda no Looker Studio (com apoio de IA) para decidir o que manter, mudar ou retirar.</p>
             </div>
           </div>
         </div>
@@ -1579,11 +1633,11 @@
     </div>
   </section>
 
-  <!-- 5. CASE NARS (noir / criação de conteúdo) -->
+  <!-- 5. CASE NARS (noir / execução e repertório visual) -->
   <section id="nars" class="case-nars dark">
     <div class="container">
       <div class="section-band-head reveal">
-        <span class="eyebrow">Case 03 · Criação de Conteúdo</span>
+        <span class="eyebrow">Case 03 · Execução &amp; Repertório Visual</span>
         <span class="mono" style="color: var(--void-muted);">Conteúdo autoral · 2025</span>
       </div>
 
@@ -1594,11 +1648,11 @@
           <div class="case-rows">
             <div class="case-row">
               <span class="case-row-label">01 · Desafio</span>
-              <p>Desafio de conteúdo autoral nas redes, voltado à criatividade — sem foco em indicadores de performance.</p>
+              <p>Desafio de conteúdo autoral voltado exclusivamente à criatividade e direção visual, fora da lógica de mídia paga e KPIs.</p>
             </div>
             <div class="case-row">
               <span class="case-row-label">02 · Execução</span>
-              <p>Vídeo curto (Reels) gravado durante um editorial em que eu atuava como figurinista, registrando a aplicação do batom vermelho da Nars na modelo.</p>
+              <p>Vídeo curto (Reels) gravado durante um editorial em que atuei como figurinista, captando a aplicação do batom vermelho da Nars na modelo — visão prática de bastidor e acabamento estético.</p>
             </div>
             <div class="case-row">
               <span class="case-row-label">03 · Reconhecimento</span>
@@ -1609,7 +1663,7 @@
           <div class="pill-row">
             <span class="pill">Reels</span>
             <span class="pill">Conteúdo autoral</span>
-            <span class="pill">Criatividade</span>
+            <span class="pill">Direção visual</span>
             <span class="pill">Top 3 Brasil · 2025</span>
           </div>
         </div>
@@ -1637,13 +1691,13 @@
 
       <div class="rep-top reveal">
         <h2 class="script-title">Repertório visual</h2>
-        <p class="rep-hint">Selecione uma frente abaixo (ou clique nas capas) para abrir os frames individuais.</p>
+        <p class="rep-hint">Acervo que sustenta minha atuação em projetos: vivência prática de set, figurino e direção para falar a mesma língua de quem cria.</p>
       </div>
 
       <div class="filter-bar reveal" role="tablist" aria-label="Filtrar repertório">
         <button class="filter-btn is-active" data-filter="todos" type="button">Todos (03)</button>
         <button class="filter-btn" data-filter="figurino" type="button">Figurino (06)</button>
-        <button class="filter-btn" data-filter="cinema" type="button">Cinema &amp; social media (02)</button>
+        <button class="filter-btn" data-filter="autorais" type="button">Projetos autorais (02)</button>
         <button class="filter-btn" data-filter="publicidade" type="button">Publicidade (02)</button>
       </div>
 
@@ -1663,16 +1717,16 @@
           <span class="rep-open-link">Ver 06 frames →</span>
         </article>
 
-        <article class="rep-card" data-group="todos" data-open-filter="cinema" role="button" tabindex="0">
+        <article class="rep-card" data-group="todos" data-open-filter="autorais" role="button" tabindex="0">
           <div class="rep-card-head">
             <span class="mono">Frente 02</span>
             <span class="rep-dot" style="background: var(--nars-red);"></span>
           </div>
-          <div class="frame rep-frame" data-slot="cinema.jpg">
-            <img src="cinema.jpg" alt="Capa de Cinema e social media" />
+          <div class="frame rep-frame" data-slot="autorais.jpg">
+            <img src="autorais.jpg" alt="Capa de Projetos autorais" />
           </div>
-          <h3>Cinema &amp; social media</h3>
-          <p>Cineclube do Terror (co-criadora; imprensa em Gramado, 2023) e "Desaparecer" (Cine Esquema Novo, 2019).</p>
+          <h3>Projetos autorais</h3>
+          <p>Cineclube do Terror (co-criadora; produção executiva, identidade e imprensa em Gramado, 2023) e "Desaparecer" (Cine Esquema Novo, 2019).</p>
           <span class="rep-open-link">Ver 02 frames →</span>
         </article>
 
@@ -1685,7 +1739,7 @@
             <img src="publicidade.jpg" alt="Capa de Publicidade" />
           </div>
           <h3>Publicidade</h3>
-          <p>Campanhas premiadas: "Bicicleta" (Unimed, 2021) e "Superar é da nossa natureza" (Expointer, 2024).</p>
+          <p>Assistência de direção em campanhas premiadas — base da minha transição para operações e gestão de projetos: "Bicicleta" (Unimed, 2021) e "Superar é da nossa natureza" (Expointer, 2024).</p>
           <span class="rep-open-link">Ver 02 frames →</span>
         </article>
 
@@ -1768,30 +1822,30 @@
           <p>Figurino para ensaio fotográfico com Sara de Abreu.</p>
         </article>
 
-        <!-- ABA: CINEMA & SOCIAL MEDIA (2 FRAMES) -->
-        <article class="rep-card" data-group="cinema">
+        <!-- ABA: PROJETOS AUTORAIS (2 FRAMES) -->
+        <article class="rep-card" data-group="autorais">
           <div class="rep-card-head">
             <span class="mono">Frame 01 / 02</span>
             <span class="rep-dot" style="background: var(--nars-red);"></span>
           </div>
-          <div class="frame rep-frame" data-slot="cinema-cineclube.jpg">
-            <img src="cinema-cineclube.jpg" alt="Cineclube do Terror" />
+          <div class="frame rep-frame" data-slot="autoral-cineclube.jpg">
+            <img src="autoral-cineclube.jpg" alt="Cineclube do Terror" />
           </div>
           <h3>Cineclube do Terror</h3>
-          <span class="rep-role">Co-criadora · Social media &amp; Imprensa</span>
-          <p>Co-criadora do Cineclube do Terror, com atuação em imprensa no Festival de Gramado (2023).</p>
+          <span class="rep-role">Co-criadora · Produção executiva &amp; identidade</span>
+          <p>Co-criadora do Cineclube do Terror, com produção executiva, identidade visual e atuação em imprensa no Festival de Gramado (2023).</p>
         </article>
 
-        <article class="rep-card" data-group="cinema">
+        <article class="rep-card" data-group="autorais">
           <div class="rep-card-head">
             <span class="mono">Frame 02 / 02</span>
             <span class="rep-dot" style="background: var(--rev-blue);"></span>
           </div>
-          <div class="frame rep-frame" data-slot="cinema-desaparecer.jpg">
-            <img src="cinema-desaparecer.jpg" alt="Filme Desaparecer" />
+          <div class="frame rep-frame" data-slot="autoral-desaparecer.jpg">
+            <img src="autoral-desaparecer.jpg" alt="Filme Desaparecer" />
           </div>
           <h3>"Desaparecer"</h3>
-          <span class="rep-role">Direção · 2019</span>
+          <span class="rep-role">Direção · Cinema · 2019</span>
           <p>Estreia na direção com "Desaparecer", selecionado no Cine Esquema Novo (2019).</p>
         </article>
 
@@ -1805,8 +1859,8 @@
             <img src="pub-bicicleta.jpg" alt="Campanha Bicicleta da Unimed" />
           </div>
           <h3>"Bicicleta" · Unimed</h3>
-          <span class="rep-role">Profissionais do Ano Sul · 2021</span>
-          <p>Vencedora da Região Sul no Prêmio Profissionais do Ano (2021).</p>
+          <span class="rep-role">Assistente de Direção · Pitanga Filmes · 2021</span>
+          <p>Campanha de Dia dos Pais da Unimed, vencedora da Região Sul no Prêmio Profissionais do Ano (Globo, 2021).</p>
         </article>
 
         <article class="rep-card" data-group="publicidade">
@@ -1818,8 +1872,8 @@
             <img src="pub-expointer.jpg" alt="Campanha Superar é da nossa natureza da Expointer" />
           </div>
           <h3>"Superar é da nossa natureza" · Expointer</h3>
-          <span class="rep-role">Bronze · Salão ARP 2024</span>
-          <p>Bronze no Salão ARP 2024 (Projetos de Agência — Criatividade — Campanha Integrada).</p>
+          <span class="rep-role">Assistente de Direção · Pitanga Filmes · 2024</span>
+          <p>Campanha da Expointer 2024, bronze no Salão ARP (Projetos de Agência — Criatividade — Campanha Integrada).</p>
         </article>
 
       </div>
@@ -1851,6 +1905,12 @@
           <span class="contact-key">Currículo</span>
           <a href="[inserir link]" target="_blank" rel="noopener" class="contact-val">CV completo (ATS)</a>
           <a href="[inserir link]" target="_blank" rel="noopener" class="contact-action">PDF ↗</a>
+        </div>
+
+        <div class="contact-row contact-row-static">
+          <span class="contact-key">Disponibilidade</span>
+          <span class="contact-val-muted">Remoto · Híbrido em Porto Alegre, RS</span>
+          <span class="mono" style="color: var(--void-muted);">2026</span>
         </div>
       </div>
 
@@ -1935,9 +1995,9 @@
     const decisionBtns = document.querySelectorAll('.decision-btn');
     const decisionStatus = document.getElementById('decisionStatus');
     const decisionText = {
-      manter: 'Critério ativo: <strong>Manter</strong> — decisão orientada pelos relatórios de performance.',
-      mudar: 'Critério ativo: <strong>Mudar</strong> — decisão orientada pelos relatórios de performance.',
-      retirar: 'Critério ativo: <strong>Retirar</strong> — decisão orientada pelos relatórios de performance.'
+      manter: '<strong>Manter:</strong> formatos nativos e narrativas com maior retenção e engajamento para replicar em novas ondas.',
+      mudar: '<strong>Mudar:</strong> abordagem, frequência e enquadramento criativo conforme o comportamento real da audiência.',
+      retirar: '<strong>Retirar:</strong> formatos com baixa aderência, realocando esforço criativo para entregas de maior retorno.'
     };
     decisionBtns.forEach(btn => {
       btn.addEventListener('click', () => {
