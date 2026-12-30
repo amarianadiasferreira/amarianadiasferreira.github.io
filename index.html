@@ -217,6 +217,52 @@
 .decision-wrap .decision-label {
   color: var(--cherry) !important;
 }
+  /* Deixa a mini-lista mais compacta dentro dos cards da MON e da NARS */
+.ops-sheet-compact .ops-pipeline {
+  margin-bottom: 14px;
+}
+.ops-sheet-compact .ops-step {
+  padding: 6px 0;
+}
+/* Ritmo unificado para todos os cases */
+#mon .case-row,
+#rbs .case-row,
+#nars .case-row {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(25, 25, 25, 0.14);
+  align-items: start;
+}
+
+#mon .case-row-label,
+#rbs .case-row-label,
+#nars .case-row-label {
+  font-family: var(--font-mono);
+  color: var(--cherry);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+#mon .case-row p,
+#rbs .case-row p,
+#nars .case-row p {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 54ch; /* evita linhas muito compridas */
+}
+
+/* Cor das bolinhas por case */
+.ops-sheet-mon .ops-num {
+  background: #FFD6CC; /* ajuste para o tom exato da MON se preferir */
+}
+.ops-sheet-nars .ops-num {
+  background: #FFBAE1; /* mesmo rosa do fundo da NARS */
+}
+
 }
 
     /* Cabeçalho fixo */
