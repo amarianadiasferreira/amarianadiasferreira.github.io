@@ -1519,16 +1519,9 @@
                 <button class="decision-btn mon-tab-btn" data-mon="latrama" type="button">La Trama</button>
               </div>
               <div class="decision-status" id="monStatus">
-                <strong>Instagram:</strong> curadoria visual, matriz dos cinco pilares editoriais e calendário inicial focado em posicionamento e repertório.
+              <strong>Matriz editorial:</strong> cinco pilares (Market Reality, The Archive, Curated by MON, Founder’s Vision e The Cultural Bridge) traduzidos em calendário e direção visual.
               </div>
             </div>
-          </div>
-
-          <div class="pill-row">
-            <span class="pill">SOPs &amp; Pipelines</span>
-            <span class="pill">Sprints</span>
-            <span class="pill">Posicionamento</span>
-            <span class="pill">La Trama · Barcelona</span>
           </div>
         </div>
 
@@ -2041,8 +2034,8 @@
       }
     });
 
-    // Abas interativas de decisão (Case Grupo RBS)
-    const decisionBtns = document.querySelectorAll('.decision-btn');
+   // Abas interativas de decisão (Case Grupo RBS)
+    const decisionBtns = document.querySelectorAll('.decision-btn[data-mode]');
     const decisionStatus = document.getElementById('decisionStatus');
     const decisionText = {
       manter: '<strong>Manter:</strong> formatos nativos e narrativas com maior retenção e engajamento para replicar nas próximas campanhas.',
@@ -2057,7 +2050,6 @@
       });
     });
 
-    
 
     // Filtros em duas camadas do Repertório Visual
     const filterBtns = document.querySelectorAll('.filter-btn');
@@ -2122,13 +2114,13 @@
 
         // ... resto do seu código JS (como o da RBS) ...
 
-    // Abas interativas · MON
-    const monCopy = {
-      instagram: '<strong>Instagram:</strong> curadoria visual, matriz dos cinco pilares editoriais e calendário inicial focado em posicionamento e repertório.',
-      linkedin: '<strong>LinkedIn:</strong> construção de autoridade institucional, visão das fundadoras e narrativa estratégica para mercado Brasil e Europa.',
-      substack: '<strong>Substack:</strong> ensaios e leitura aprofundada sobre cultura, colaborações de marca e bastidores de mercado.',
-      latrama: '<strong>La Trama:</strong> planejamento e redação da comunicação da ativação física em Barcelona (ARCHIVO™).'
-    };
+   // Abas interativas · MON
+const monCopy = {
+  instagram: '<strong>Matriz editorial:</strong> cinco pilares (Market Reality, The Archive, Curated by MON, Founder’s Vision e The Cultural Bridge) traduzidos em calendário e direção visual.',
+  linkedin: '<strong>Posicionamento B2B:</strong> narrativa institucional e visão das fundadoras voltada a marcas, agências e lideranças criativas Brasil–Europa.',
+  substack: '<strong>Aprofundamento:</strong> ensaios curados que dão lastro intelectual às recomendações e ao discurso da consultoria.',
+  latrama: '<strong>Ativação física:</strong> desdobramento da comunicação em Barcelona (ARCHIVO™), unindo evento, imprensa e digital.'
+};
 
     document.querySelectorAll('.mon-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
