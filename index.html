@@ -11,30 +11,28 @@
 
   <style>
     :root {
-      --paper: #F3EEE4;
-      --paper-deep: #E7DFD1;
+      --paper: #FFFFFF;
+      --paper-deep: #F4F3F1;
       --mon-pastel: #E5B0AA;
       --blue-page: #E2E9EE;
-      --nars-pastel: #F0D4DE;
+      --nars-pastel: #D8B7C2;
       --ink: #11100E;
       --ink-soft: #4F4942;
       --void: #11100E;
       --void-surface: #1A1816;
-      --void-text: #F3EEE4;
+      --void-text: #F7F5F2;
       --void-muted: #B8B0A3;
       --cherry: #7A1A27;
-      --nars-red: #9E1F31;
-      --nars-accent: #EAA9A4;
+      --nars-accent: #E5B0AA;
 
-      /* Cores de revisão de roteiro */
+      /* Paleta de apoio */
       --rev-blue: #B7CCE0;
       --rev-pink: #E5B0AA;
       --rev-yellow: #EDE0A4;
       --rev-green: #C6D9C2;
-      --rev-buff: #E6D2B5;
 
-      --line-light: rgba(17, 16, 14, 0.16);
-      --line-dark: rgba(243, 238, 228, 0.18);
+      --line-light: rgba(17, 16, 14, 0.14);
+      --line-dark: rgba(247, 245, 242, 0.18);
 
       --font-script: 'Pinyon Script', 'Brush Script MT', cursive;
       --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -59,17 +57,6 @@
       line-height: 1.62;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-    }
-
-    /* Textura sutil de papel / filme */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 900;
-      opacity: 0.036;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     a {
@@ -146,7 +133,7 @@
       color: var(--nars-accent);
     }
 
-    /* Cores de revisão de roteiro */
+    /* Faixa discreta de paleta */
     .rev-strip {
       display: flex;
       gap: 4px;
@@ -157,7 +144,7 @@
       width: 16px;
       height: 6px;
       display: inline-block;
-      border: 1px solid rgba(17, 16, 14, 0.24);
+      border: 1px solid rgba(17, 16, 14, 0.22);
     }
 
     /* Cabeçalho fixo */
@@ -165,7 +152,7 @@
       position: sticky;
       top: 0;
       z-index: 200;
-      background: rgba(243, 238, 228, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line-light);
@@ -318,25 +305,14 @@
         -45deg,
         transparent,
         transparent 14px,
-        rgba(17, 16, 14, 0.04) 14px,
-        rgba(17, 16, 14, 0.04) 15px
+        rgba(17, 16, 14, 0.03) 14px,
+        rgba(17, 16, 14, 0.03) 15px
       );
     }
 
-    .case-mon .frame {
-      background-color: rgba(243, 238, 228, 0.42);
-    }
-
-    .dark .frame {
-      background-color: var(--void-surface);
-      border-color: var(--line-dark);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        transparent,
-        transparent 14px,
-        rgba(243, 238, 228, 0.045) 14px,
-        rgba(243, 238, 228, 0.045) 15px
-      );
+    .case-mon .frame,
+    .case-nars .frame {
+      background-color: rgba(255, 255, 255, 0.52);
     }
 
     .frame::before {
@@ -374,9 +350,9 @@
       color: #4A2A27;
     }
 
-    .dark .frame::before,
-    .dark .frame::after {
-      color: var(--void-muted);
+    .case-nars .frame::before,
+    .case-nars .frame::after {
+      color: #3D262E;
     }
 
     .frame img {
@@ -424,8 +400,8 @@
       color: #3F2422;
     }
 
-    .dark .frame-meta {
-      color: var(--void-muted);
+    .case-nars .frame-meta {
+      color: #3D262E;
     }
 
     /* Botões */
@@ -462,6 +438,7 @@
     /* 1. CAPA */
     .hero {
       padding: 28px 0 64px;
+      background: var(--paper);
       border-bottom: 1px solid var(--line-light);
     }
 
@@ -576,11 +553,8 @@
       border-bottom: 1px solid var(--line-light);
     }
 
-    .dark .section-band-head {
-      border-bottom-color: var(--line-dark);
-    }
-
-    .case-mon .section-band-head {
+    .case-mon .section-band-head,
+    .case-nars .section-band-head {
       border-bottom-color: rgba(17, 16, 14, 0.22);
     }
 
@@ -651,10 +625,6 @@
       border-top: 1px solid var(--line-light);
     }
 
-    .dark .case-rows {
-      border-top-color: var(--line-dark);
-    }
-
     .case-row {
       display: grid;
       grid-template-columns: 175px 1fr;
@@ -662,10 +632,6 @@
       padding: 22px 0;
       border-bottom: 1px solid var(--line-light);
       align-items: baseline;
-    }
-
-    .dark .case-row {
-      border-bottom-color: var(--line-dark);
     }
 
     .case-row-label {
@@ -676,18 +642,10 @@
       color: var(--cherry);
     }
 
-    .dark .case-row-label {
-      color: var(--nars-accent);
-    }
-
     .case-row p {
       font-size: 1.02rem;
       line-height: 1.58;
       color: var(--ink);
-    }
-
-    .dark .case-row p {
-      color: var(--void-text);
     }
 
     .pill-row {
@@ -715,17 +673,6 @@
       color: var(--paper);
     }
 
-    .dark .pill {
-      border-color: var(--line-dark);
-      color: var(--void-muted);
-    }
-
-    .dark .pill:hover {
-      background: var(--nars-accent);
-      border-color: var(--nars-accent);
-      color: var(--ink);
-    }
-
     /* 3. CASE MON (vermelho pastel) */
     .case-mon {
       background: var(--mon-pastel);
@@ -739,12 +686,9 @@
       color: #611420;
     }
 
-    .case-mon .case-rows {
-      border-top-color: rgba(17, 16, 14, 0.26);
-    }
-
+    .case-mon .case-rows,
     .case-mon .case-row {
-      border-bottom-color: rgba(17, 16, 14, 0.26);
+      border-color: rgba(17, 16, 14, 0.26);
     }
 
     .case-mon-grid {
@@ -759,7 +703,7 @@
       box-shadow: 10px 10px 0 var(--ink);
     }
 
-    /* 4. CASE GRUPO RBS (azul-revisão) */
+    /* 4. CASE GRUPO RBS (azul claro) */
     .case-rbs {
       background: var(--blue-page);
       color: var(--ink);
@@ -922,7 +866,7 @@
       margin-bottom: 4px;
     }
 
-    /* 5. CASE NARS (rosa pastel / execução e repertório visual) */
+    /* 5. CASE NARS (rosa vintage) */
     .case-nars {
       background: var(--nars-pastel);
       color: var(--ink);
@@ -932,23 +876,12 @@
 
     .case-nars .eyebrow,
     .case-nars .case-row-label {
-      color: var(--nars-red);
+      color: var(--cherry);
     }
 
-    .case-nars .section-band-head,
     .case-nars .case-rows,
     .case-nars .case-row {
-      border-color: rgba(17, 16, 14, 0.22);
-    }
-
-    .case-nars .frame {
-      background-color: rgba(243, 238, 228, 0.48);
-    }
-
-    .case-nars .frame::before,
-    .case-nars .frame::after,
-    .case-nars .frame-meta {
-      color: #4A333B;
+      border-color: rgba(17, 16, 14, 0.24);
     }
 
     .case-nars-grid {
@@ -966,7 +899,7 @@
 
     .nars-frame {
       aspect-ratio: 4 / 5;
-      box-shadow: 10px 10px 0 var(--nars-red);
+      box-shadow: 10px 10px 0 var(--ink);
     }
 
     /* 6. REPERTÓRIO VISUAL */
@@ -1331,12 +1264,9 @@
         box-shadow: 6px 6px 0 var(--ink);
       }
 
-      .mon-frame {
-        box-shadow: 7px 7px 0 var(--ink);
-      }
-
+      .mon-frame,
       .nars-frame {
-        box-shadow: 7px 7px 0 var(--nars-red);
+        box-shadow: 7px 7px 0 var(--ink);
       }
     }
 
@@ -1407,12 +1337,12 @@
       <div class="hero-meta-bar">
         <span class="mono" style="color: var(--ink-soft);">Portfólio · PMO, Operações &amp; Repertório Visual</span>
         <div style="display:flex; align-items:center; gap:14px;">
-          <div class="rev-strip" aria-hidden="true" title="Revisões de roteiro">
+          <div class="rev-strip" aria-hidden="true" title="Paleta do portfólio">
             <span class="rev-chip" style="background: var(--mon-pastel);"></span>
             <span class="rev-chip" style="background: var(--rev-blue);"></span>
+            <span class="rev-chip" style="background: var(--nars-pastel);"></span>
             <span class="rev-chip" style="background: var(--rev-yellow);"></span>
             <span class="rev-chip" style="background: var(--rev-green);"></span>
-            <span class="rev-chip" style="background: var(--nars-red);"></span>
           </div>
           <span class="mono" style="color: var(--ink-soft);">Porto Alegre, RS</span>
         </div>
@@ -1435,7 +1365,7 @@
             <img src="capa.jpg" alt="Mariana Dias Ferreira" />
           </div>
           <div class="frame-meta">
-            <span>Frame 00</span>
+            <span>00</span>
             <span>Retrato / Capa</span>
           </div>
         </div>
@@ -1489,8 +1419,8 @@
   <section id="sobre" class="about">
     <div class="container">
       <div class="section-band-head reveal">
-        <span class="eyebrow">Cena 01</span>
-        <span class="mono" style="color: var(--ink-soft);">Abertura · Perfil</span>
+        <span class="eyebrow">01 · Sobre</span>
+        <span class="mono" style="color: var(--ink-soft);">Perfil</span>
       </div>
 
       <div class="about-grid reveal">
@@ -1570,7 +1500,7 @@
     </div>
   </section>
 
-  <!-- 4. CASE GRUPO RBS (azul-revisão) -->
+  <!-- 4. CASE GRUPO RBS (azul claro) -->
   <section id="rbs" class="case-rbs">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1656,12 +1586,12 @@
     </div>
   </section>
 
-  <!-- 5. CASE NARS (rosa pastel / execução e repertório visual) -->
+  <!-- 5. CASE NARS (rosa vintage) -->
   <section id="nars" class="case-nars">
     <div class="container">
       <div class="section-band-head reveal">
         <span class="eyebrow">Case 03 · Execução &amp; Repertório Visual</span>
-        <span class="mono" style="color: #4A333B;">Conteúdo autoral · 2025</span>
+        <span class="mono" style="color: #3D262E;">Conteúdo autoral · 2025</span>
       </div>
 
       <div class="case-nars-grid">
@@ -1708,8 +1638,8 @@
   <section id="repertorio" class="repertoire">
     <div class="container">
       <div class="section-band-head reveal">
-        <span class="eyebrow">Cena 02</span>
-        <span class="mono" style="color: var(--ink-soft);">Prancha de contato · 03 frentes</span>
+        <span class="eyebrow">02 · Repertório</span>
+        <span class="mono" style="color: var(--ink-soft);">03 frentes</span>
       </div>
 
       <div class="rep-top reveal">
@@ -1743,7 +1673,7 @@
         <article class="rep-card" data-group="todos" data-open-filter="autorais" role="button" tabindex="0">
           <div class="rep-card-head">
             <span class="mono">Frente 02</span>
-            <span class="rep-dot" style="background: var(--nars-red);"></span>
+            <span class="rep-dot" style="background: var(--cherry);"></span>
           </div>
           <div class="frame rep-frame" data-slot="autorais.jpg">
             <img src="autorais.jpg" alt="Capa de Projetos autorais" />
@@ -1849,7 +1779,7 @@
         <article class="rep-card" data-group="autorais">
           <div class="rep-card-head">
             <span class="mono">Frame 01 / 02</span>
-            <span class="rep-dot" style="background: var(--nars-red);"></span>
+            <span class="rep-dot" style="background: var(--cherry);"></span>
           </div>
           <div class="frame rep-frame" data-slot="autoral-cineclube.jpg">
             <img src="autoral-cineclube.jpg" alt="Cineclube do Terror" />
@@ -1906,7 +1836,7 @@
   <!-- 7. CONTATO -->
   <section id="contato" class="contact dark">
     <div class="container">
-      <span class="eyebrow">Créditos finais</span>
+      <span class="eyebrow">Contato</span>
       <h2 class="script-title">Vamos conversar?</h2>
 
       <div class="contact-list reveal">
@@ -1926,8 +1856,8 @@
 
         <div class="contact-row">
           <span class="contact-key">Currículo</span>
-          <a href="[https://drive.google.com/file/d/1aLYtQCQtNBDI8udRo5in5ec2BxnyrtQV/view?usp=sharing]" target="_blank" rel="noopener" class="contact-val">CV completo (ATS)</a>
-          <a href="[https://drive.google.com/file/d/1aLYtQCQtNBDI8udRo5in5ec2BxnyrtQV/view?usp=sharing]" target="_blank" rel="noopener" class="contact-action">PDF ↗</a>
+          <a href="https://drive.google.com/file/d/1aLYtQCQtNBDI8udRo5in5ec2BxnyrtQV/view?usp=drive_link" target="_blank" rel="noopener" class="contact-val">CV completo (ATS)</a>
+          <a href="https://drive.google.com/file/d/1aLYtQCQtNBDI8udRo5in5ec2BxnyrtQV/view?usp=drive_link" target="_blank" rel="noopener" class="contact-action">PDF ↗</a>
         </div>
 
         <div class="contact-row contact-row-static">
