@@ -212,6 +212,11 @@
 .ops-sheet-nars .ops-sheet-head span:first-child {
   color: var(--cherry, #801020); /* ou substitua pelo código hex exato do seu cherry */
 }
+
+  .ops-sheet .decision-label,
+.decision-wrap .decision-label {
+  color: var(--cherry) !important;
+}
 }
 
     /* Cabeçalho fixo */
@@ -1609,7 +1614,7 @@
           </div>
 
           <div class="decision-wrap">
-            <span class="mono decision-label style="color: var(--cherry);">Leitura de dados · Decisão</span>
+<span class="mono decision-label" style="color: var(--cherry) !important;">Leitura de dados · Decisão</span>
             <div class="decision-tabs" role="tablist" aria-label="Decisões baseadas em dados">
               <button class="decision-btn is-active" data-mode="manter" type="button">Manter</button>
               <button class="decision-btn" data-mode="mudar" type="button">Mudar</button>
