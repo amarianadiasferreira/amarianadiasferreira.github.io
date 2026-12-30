@@ -1644,18 +1644,25 @@
               <span class="case-row-label">02 · Execução</span>
               <p>Vídeo curto (Reels) gravado durante um editorial em que atuei como figurinista, captando a aplicação de um produto da marca na modelo (Vitória Greff). A edição segue uma visão cinematográfica, unindo ritmo de bastidor e acabamento estético.</p>
             </div>
-            <div class="case-row">
-              <span class="case-row-label">03 · Reconhecimento</span>
-              <p>Top 3 em Melhor Conteúdo Digital Brasileiro (2025) da marca, com convite para o evento anual Beauty 4 Creators do Grupo Shiseido em São Paulo.</p>
+                     </div>
+
+          <!-- Etapa 03 · Ficha & Reconhecimento (quadro interativo) -->
+          <div class="ops-sheet ops-sheet-nars ops-sheet-compact reveal">
+            <div class="decision-wrap">
+              <div class="ops-sheet-head" style="margin-bottom: 12px; padding-bottom: 8px;">
+                <span class="mono" style="color: #3D262E;">03 · Ficha &amp; Reconhecimento</span>
+                <span class="mono" style="color: var(--ink-soft);">Bastidor</span>
+              </div>
+              <div class="decision-tabs" role="tablist" aria-label="Detalhes do projeto NARS">
+                <button class="decision-btn nars-tab-btn is-active" data-nars="produto" type="button">Produto</button>
+                <button class="decision-btn nars-tab-btn" data-nars="equipe" type="button">Set &amp; Função</button>
+                <button class="decision-btn nars-tab-btn" data-nars="evento" type="button">Prêmio</button>
+              </div>
+              <div class="decision-status" id="narsStatus">
+                <strong>Produto:</strong> Powermatte High-Intensity Lip Pencil — foco em textura, cor e gesto de aplicação em luz natural.
+              </div>
             </div>
           </div>
-
-          <!-- FIRULA INTERATIVA NARS -->
-          <div class="ops-sheet ops-sheet-nars ops-sheet-compact reveal">
-            <div class="ops-sheet-head">
-              <span class="mono" style="color: #3D262E;">Bastidor &amp; Entrega</span>
-              <span class="mono" style="color: var(--ink-soft);">01 → 03</span>
-            </div>
 
             <div class="ops-pipeline">
               <div class="ops-step">
@@ -2131,11 +2138,11 @@ const monCopy = {
     });
 
     // Abas interativas · NARS
-    const narsCopy = {
-      conceito: '<strong>Conceito:</strong> peça autoral fora da lógica de mídia paga, guiada por repertório visual e direção de cena.',
-      execucao: '<strong>Captação:</strong> gravado durante editorial em que atuei como figurinista, com foco na aplicação do Powermatte Lip Pencil na modelo Vitória Greff.',
-      premio: '<strong>Prêmio:</strong> Top 3 em Melhor Conteúdo Digital Brasileiro (2025) e convite para o Beauty 4 Creators, do Grupo Shiseido, em São Paulo.'
-    };
+const narsCopy = {
+  produto: '<strong>Produto:</strong> Powermatte High-Intensity Lip Pencil — foco em textura, cor e gesto de aplicação em luz natural.',
+  equipe: '<strong>Set &amp; Função:</strong> figurinista no editorial principal + captação e edição autoral com a modelo Vitória Greff.',
+  evento: '<strong>Prêmio:</strong> Top 3 em Melhor Conteúdo Digital Brasileiro (2025), com convite para o Beauty 4 Creators do Grupo Shiseido em São Paulo.'
+};
 
     document.querySelectorAll('.nars-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
