@@ -2,7 +2,7 @@
 
 Repositório do meu portfólio profissional em **Operações, gestão de projetos (PMO) e governança para negócios, marcas e branded content**, com repertório visual em audiovisual, moda e cultura.
 
-Publicado via GitHub Pages.
+Publicado via GitHub Pages: [amarianadiasferreira.github.io](https://amarianadiasferreira.github.io/)
 
 ## Estrutura do repositório
 
@@ -14,7 +14,7 @@ Publicado via GitHub Pages.
 **© 2026 Mariana Dias Ferreira. Todos os direitos reservados.**
 
 * **Textos, curadoria, identidade visual da página e código (`index.html`):** protegidos por direitos autorais. Não é permitida a cópia, reprodução, adaptação, redistribuição ou uso comercial sem autorização prévia por escrito.
-* **Créditos fotográficos e acervo de terceiros:** as fotografias, frames e registros exibidos na seção de **Repertório visual** e nos cases não são de minha autoria fotográfica. Todos os direitos de imagem pertencem aos respectivos fotógrafos, diretores de fotografia, produtoras, artistas e marcas envolvidas (incluindo MON, Grupo RBS, Nars, Pitanga Filmes, Unimed, Expointer, Cineclube do Terror e demais projetos citados). As imagens são reproduzidas exclusivamente para fins de portfólio e registro de atuação profissional.
+* **Créditos fotográficos e acervo de terceiros:** as fotografias, frames e registros exibidos no **Case MON** e na seção de **Repertório visual** (exceto **"Desaparecer"**) não são de minha autoria fotográfica. O registro do **Case Nars** e os registros de **"Desaparecer"** são de minha autoria. Os direitos sobre as demais imagens, bem como sobre as marcas e projetos citados (incluindo MON, Grupo RBS, Nars, Pitanga Filmes, Unimed, Expointer e Cineclube do Terror), pertencem aos respectivos fotógrafos, diretores de fotografia, produtoras, artistas e titulares. As imagens são reproduzidas exclusivamente para fins de portfólio e registro de atuação profissional.
 * **Crédito nominal ou remoção:** caso você seja o fotógrafo ou detentor dos direitos de alguma imagem e deseje incluir ou ajustar o crédito nominal, ou solicitar a retirada do material, entre em contato pelo e-mail abaixo.
 * **Reprodução de mídia:** a extração ou reutilização de qualquer imagem ou texto deste repositório fora da visualização da página não está autorizada.
 
