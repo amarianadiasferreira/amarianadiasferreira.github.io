@@ -15,6 +15,7 @@
       --paper-deep: #E7DFD1;
       --mon-pastel: #E5B0AA;
       --blue-page: #E2E9EE;
+      --nars-pastel: #F0D4DE;
       --ink: #11100E;
       --ink-soft: #4F4942;
       --void: #11100E;
@@ -921,11 +922,33 @@
       margin-bottom: 4px;
     }
 
-    /* 5. CASE NARS (noir / execução e repertório visual) */
+    /* 5. CASE NARS (rosa pastel / execução e repertório visual) */
     .case-nars {
-      background: var(--void);
-      color: var(--void-text);
+      background: var(--nars-pastel);
+      color: var(--ink);
       padding: 96px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .case-nars .eyebrow,
+    .case-nars .case-row-label {
+      color: var(--nars-red);
+    }
+
+    .case-nars .section-band-head,
+    .case-nars .case-rows,
+    .case-nars .case-row {
+      border-color: rgba(17, 16, 14, 0.22);
+    }
+
+    .case-nars .frame {
+      background-color: rgba(243, 238, 228, 0.48);
+    }
+
+    .case-nars .frame::before,
+    .case-nars .frame::after,
+    .case-nars .frame-meta {
+      color: #4A333B;
     }
 
     .case-nars-grid {
@@ -1491,7 +1514,7 @@
             </div>
             <div class="about-cell">
               <span class="mono">03 / Repertório Visual</span>
-              <p>Cinema, direção e figurino</p>
+              <p>Produção audiovisual, assistência de direção e figurino</p>
             </div>
           </div>
         </div>
@@ -1633,12 +1656,12 @@
     </div>
   </section>
 
-  <!-- 5. CASE NARS (noir / execução e repertório visual) -->
-  <section id="nars" class="case-nars dark">
+  <!-- 5. CASE NARS (rosa pastel / execução e repertório visual) -->
+  <section id="nars" class="case-nars">
     <div class="container">
       <div class="section-band-head reveal">
         <span class="eyebrow">Case 03 · Execução &amp; Repertório Visual</span>
-        <span class="mono" style="color: var(--void-muted);">Conteúdo autoral · 2025</span>
+        <span class="mono" style="color: #4A333B;">Conteúdo autoral · 2025</span>
       </div>
 
       <div class="case-nars-grid">
