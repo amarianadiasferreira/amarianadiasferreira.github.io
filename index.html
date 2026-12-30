@@ -11,11 +11,11 @@
 
   <style>
     :root {
-      --paper: #F3EBDD;
-      --paper-deep: #E8DEC9;
-      --mon-pastel: #E5B0AA;
-      --blue-page: #E2E9EE;
-      --nars-pastel: #D8B7C2;
+      --paper: #FCF2C7;
+      --paper-deep: #EFE0A2;
+      --mon-pastel: #EC928E;
+      --blue-page: #A9CBE8;
+      --nars-pastel: #F5A9C2;
       --ink: #11100E;
       --ink-soft: #4F4942;
       --void: #11100E;
@@ -23,13 +23,13 @@
       --void-text: #F7F5F2;
       --void-muted: #B8B0A3;
       --cherry: #7A1A27;
-      --nars-accent: #E5B0AA;
+      --nars-accent: #F5A9C2;
 
-      /* Paleta de apoio */
-      --rev-blue: #B7CCE0;
-      --rev-pink: #E5B0AA;
-      --rev-yellow: #EDE0A4;
-      --rev-green: #C6D9C2;
+      /* Paleta de apoio harmonizada */
+      --rev-blue: #A9CBE8;
+      --rev-pink: #F5A9C2;
+      --rev-yellow: #F2D866;
+      --rev-green: #BDD8B4;
 
       --line-light: rgba(17, 16, 14, 0.14);
       --line-dark: rgba(247, 245, 242, 0.18);
@@ -143,7 +143,7 @@
       position: sticky;
       top: 0;
       z-index: 200;
-      background: rgba(243, 235, 221, 0.92);
+      background: rgba(252, 242, 199, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line-light);
@@ -303,7 +303,7 @@
 
     .case-mon .frame,
     .case-nars .frame {
-      background-color: rgba(243, 235, 221, 0.48);
+      background-color: rgba(252, 242, 199, 0.48);
     }
 
     .frame::before {
@@ -452,9 +452,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(3.6rem, 9vw, 7.2rem);
+      font-size: clamp(3.4rem, 7.5vw, 5.8rem);
+      line-height: 1.02;
       color: var(--ink);
-      margin: 18px 0 24px;
+      margin: 0 0 24px;
     }
 
     .hero-rule {
@@ -667,7 +668,7 @@
       color: var(--paper);
     }
 
-    /* 3. CASE MON (vermelho pastel) */
+    /* 3. CASE MON (vermelho pastel mais intenso) */
     .case-mon {
       background: var(--mon-pastel);
       color: var(--ink);
@@ -697,7 +698,7 @@
       box-shadow: 10px 10px 0 var(--ink);
     }
 
-    /* 4. CASE GRUPO RBS (azul claro) */
+    /* 4. CASE GRUPO RBS (azul pastel mais intenso) */
     .case-rbs {
       background: var(--blue-page);
       color: var(--ink);
@@ -861,7 +862,7 @@
       margin-bottom: 4px;
     }
 
-    /* 5. CASE NARS (rosa vintage) */
+    /* 5. CASE NARS (rosa pastel mais vivo) */
     .case-nars {
       background: var(--nars-pastel);
       color: var(--ink);
@@ -1339,8 +1340,7 @@
 
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">Edição 2026</span>
-          <h1 class="script-title">Mariana Dias Ferreira</h1>
+          <h1 class="script-title">Mariana<br>Dias<br>Ferreira</h1>
           <div class="hero-rule"></div>
           <p class="hero-sub">Operações de marca, gestão de projetos (PMO) e governança — com repertório visual</p>
           <div class="hero-actions">
@@ -1441,7 +1441,7 @@
     </div>
   </section>
 
-  <!-- 3. CASE MON (vermelho pastel) -->
+  <!-- 3. CASE MON (vermelho pastel mais intenso) -->
   <section id="mon" class="case-mon">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1489,7 +1489,7 @@
     </div>
   </section>
 
-  <!-- 4. CASE GRUPO RBS (azul claro) -->
+  <!-- 4. CASE GRUPO RBS (azul pastel mais intenso) -->
   <section id="rbs" class="case-rbs">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1575,7 +1575,7 @@
     </div>
   </section>
 
-  <!-- 5. CASE NARS (rosa vintage) -->
+  <!-- 5. CASE NARS (rosa pastel mais vivo) -->
   <section id="nars" class="case-nars">
     <div class="container">
       <div class="section-band-head reveal">
