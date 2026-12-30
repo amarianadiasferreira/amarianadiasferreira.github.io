@@ -1531,7 +1531,29 @@
       padding-left: 0.06em;
       padding-right: 0.22em;
     }
+    /* ===== TESTE: CASE NARS EM LILÁS (#E0C3FC) ===== */
+    #nars,
+    #nars .case-row-num,
+    #nars .decision-btn.is-active {
+      background: var(--lilac-pastel, #E0C3FC);
+    }
 
+    /* Mantém borda e número das bolinhas em cherry */
+    #nars .case-row-num {
+      border-color: var(--cherry);
+      color: var(--cherry);
+    }
+
+    /* Opcional: troca o #3D262E (mais rosado) por um ameixa frio para combinar com o lilás */
+    #nars .frame::before,
+    #nars .frame::after,
+    #nars .frame-meta {
+      color: #332145;
+    }
+
+    #nars .section-band-head .mono {
+      color: #332145 !important;
+    }
 
 
   </style>
