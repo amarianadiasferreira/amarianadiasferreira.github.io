@@ -1572,6 +1572,83 @@
   max-width: 56ch;
 }
 
+    
+    /* ===== AJUSTE FINAL: SETA, FONTE SERIF/CHERRY E BOLINHAS LILÁS ===== */
+
+    /* 1. Força 3 colunas para a seta ficar sempre na direita */
+    #mon .case-row,
+    #nars .case-row {
+      display: grid !important;
+      grid-template-columns: 205px 1fr 20px !important;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1.5px solid rgba(25, 25, 25, 0.16);
+      align-items: start;
+    }
+
+    #mon .case-row-arrow,
+    #nars .case-row-arrow {
+      display: block;
+      justify-self: end;
+      text-align: right;
+      font-size: 0.9rem;
+      line-height: 28px;
+      color: #191919;
+    }
+
+    #mon .case-row p,
+    #nars .case-row p {
+      padding-top: 2px;
+    }
+
+    /* 2. Rótulos (Desafio, Execução, Operação) na mesma fonte e cor do 03 */
+    #mon .case-row-label,
+    #nars .case-row-label,
+    #mon .ops-head-title,
+    #nars .ops-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono) !important;
+      font-weight: 400 !important;
+      font-style: normal;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      color: var(--cherry) !important;
+    }
+
+    /* 3. Bolinhas 01, 02 e 03 com borda e fundo lilás */
+    #mon .case-row-num,
+    #nars .case-row-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid #191919;
+      background: var(--lilac) !important;
+      color: #191919 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono) !important;
+      font-size: 0.85rem;
+      font-weight: 400 !important;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* 4. Mantém a leitura limpa no celular */
+    @media (max-width: 760px) {
+      #mon .case-row,
+      #nars .case-row {
+        grid-template-columns: 1fr !important;
+        gap: 10px;
+      }
+      #mon .case-row-arrow,
+      #nars .case-row-arrow {
+        display: none;
+      }
+    }
+
 
   </style>
 </head>
