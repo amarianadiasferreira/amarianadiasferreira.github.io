@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Luxurious+Script&family=MonteCarlo&family=Petit+Formal+Script&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
-  <style>
+ <style>
     :root {
       --paper: #FDFFE8;
       --paper-deep: #F1F5CA;
@@ -35,26 +35,12 @@
       --line-light: rgba(17, 16, 14, 0.14);
       --line-dark: rgba(247, 245, 242, 0.18);
 
-     /* Fonte principal dos títulos */
+      /* Fonte principal dos títulos */
       --font-script: 'Instrument Serif', Georgia, serif;
-      /* --font-script: 'Pinyon Script', 'Brush Script MT', cursive; */
-      /* --font-script: 'MonteCarlo', 'Brush Script MT', cursive; */
-      /* --font-script: 'Luxurious Script', 'Brush Script MT', cursive; */
-      /* --font-script: 'Petit Formal Script', 'Brush Script MT', cursive; */
-
       --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-contact: 'Chivo', -apple-system, BlinkMacSystemFont, sans-serif;
       /* Etiquetas e índices em Instrument Serif */
       --font-mono: 'Instrument Serif', Georgia, serif;
-    }
-
-    .script-title {
-      font-family: 'Instrument Serif', Georgia, serif !important;
-      font-style: italic !important;
-      font-weight: 400 !important;
-      font-size: clamp(3.6rem, 6.5vw, 6rem);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
     }
 
     * {
@@ -109,27 +95,33 @@
       padding: 0 28px;
     }
 
-    #mon .script-title {
-  font-size: clamp(4.2rem, 7.5vw, 6.8rem);
-}
-
-#rbs .script-title {
-  font-size: clamp(3.2rem, 5.8vw, 5.4rem);
-}
-
-#nars .script-title {
-  font-size: clamp(3.8rem, 6.8vw, 6.2rem);
-}
-
     /* Tipografia */
     .script-title {
       font-family: var(--font-script);
+      font-style: italic;
       font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: 0.005em;
+      font-size: clamp(3.6rem, 6.5vw, 6rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
       padding-left: 0.04em;
       padding-right: 0.16em;
       display: inline-block;
+    }
+
+    #mon .script-title {
+      font-size: clamp(4.2rem, 7.5vw, 6.8rem);
+      margin-bottom: 10px;
+    }
+
+    #rbs .script-title {
+      font-size: clamp(3.2rem, 5.8vw, 5.4rem);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    #nars .script-title {
+      font-size: clamp(3.8rem, 6.8vw, 6.2rem);
+      margin-bottom: 10px;
     }
 
     .mono {
@@ -165,105 +157,6 @@
     .dark .eyebrow {
       color: var(--nars-accent);
     }
-
-    /* Títulos da lista do esquema em Chivo */
-.ops-name {
-  font-family: var(--font-contact);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-/* Cores próprias para as caixas da MON e da NARS */
-.ops-sheet-mon .ops-num,
-.ops-sheet-mon .decision-btn.is-active {
-  background: var(--mon-pastel);
-}
-
-.ops-sheet-nars .ops-num,
-.ops-sheet-nars .decision-btn.is-active {
-  background: var(--nars-pastel);
-}
-
-.ops-sheet-compact {
-  margin-top: 20px;
-  padding: 18px 20px;
-}
-
-.ops-sheet-compact .decision-wrap {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.ops-sheet .decision-tabs-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-@media (max-width: 520px) {
-  .ops-sheet .decision-tabs-4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  /* Cor cherry para os títulos internos dos quadros amarelos */
-.decision-label,
-.ops-sheet-mon .ops-sheet-head span:first-child,
-.ops-sheet-nars .ops-sheet-head span:first-child {
-  color: var(--cherry, #801020); /* ou substitua pelo código hex exato do seu cherry */
-}
-
-  .ops-sheet .decision-label,
-.decision-wrap .decision-label {
-  color: var(--cherry) !important;
-}
-  /* Deixa a mini-lista mais compacta dentro dos cards da MON e da NARS */
-.ops-sheet-compact .ops-pipeline {
-  margin-bottom: 14px;
-}
-.ops-sheet-compact .ops-step {
-  padding: 6px 0;
-}
-/* Ritmo unificado para todos os cases */
-#mon .case-row,
-#rbs .case-row,
-#nars .case-row {
-  display: grid;
-  grid-template-columns: 145px 1fr;
-  gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(25, 25, 25, 0.14);
-  align-items: start;
-}
-
-#mon .case-row-label,
-#rbs .case-row-label,
-#nars .case-row-label {
-  font-family: var(--font-mono);
-  color: var(--cherry);
-  font-size: 1.05rem;
-  line-height: 1.25;
-}
-
-#mon .case-row p,
-#rbs .case-row p,
-#nars .case-row p {
-  font-family: var(--font-body);
-  font-size: 0.98rem;
-  line-height: 1.5;
-  margin: 0;
-  max-width: 54ch; /* evita linhas muito compridas */
-}
-
-/* Cor das bolinhas por case */
-.ops-sheet-mon .ops-num {
-  background: #FFD6CC; /* ajuste para o tom exato da MON se preferir */
-}
-.ops-sheet-nars .ops-num {
-  background: #FFBAE1; /* mesmo rosa do fundo da NARS */
-}
-
-}
 
     /* Cabeçalho fixo */
     header {
@@ -738,7 +631,7 @@
       color: var(--ink-soft);
     }
 
-    /* Linhas compartilhadas dos Cases */
+    /* Base dos Cases */
     .case-title {
       font-size: clamp(3.8rem, 7.5vw, 6.2rem);
       margin-bottom: 28px;
@@ -746,30 +639,7 @@
     }
 
     .case-rows {
-      border-top: 1px solid var(--line-light);
-    }
-
-    .case-row {
-      display: grid;
-      grid-template-columns: 175px 1fr;
-      gap: 20px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line-light);
-      align-items: baseline;
-    }
-
-    .case-row-label {
-      font-family: var(--font-mono);
-      font-size: 1.02rem;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: var(--cherry);
-    }
-
-    .case-row p {
-      font-size: 1.02rem;
-      line-height: 1.58;
-      color: var(--ink);
+      border-top: 1px solid rgba(17, 16, 14, 0.22);
     }
 
     .pill-row {
@@ -805,14 +675,8 @@
       border-top: 1px solid var(--ink);
     }
 
-    .case-mon .eyebrow,
-    .case-mon .case-row-label {
+    .case-mon .eyebrow {
       color: #611420;
-    }
-
-    .case-mon .case-rows,
-    .case-mon .case-row {
-      border-color: rgba(17, 16, 14, 0.26);
     }
 
     .case-mon-grid {
@@ -824,7 +688,6 @@
 
     .mon-frame {
       aspect-ratio: 4 / 4.6;
-      box-shadow: 10px 10px 0 var(--ink);
     }
 
     /* 4. CASE GRUPO RBS (#C2DFFF) */
@@ -843,71 +706,256 @@
       align-items: center;
     }
 
+    /* 5. CASE NARS (#FFBAE1) */
+    .case-nars {
+      background: var(--nars-pastel);
+      color: var(--ink);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .case-nars .eyebrow {
+      color: var(--cherry);
+    }
+
+    .case-nars-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.82fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .nars-media-wrap {
+      max-width: 390px;
+      width: 100%;
+      justify-self: end;
+    }
+
+    .nars-frame {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* ===== SISTEMA UNIFICADO DOS 3 CASES (MON, RBS, NARS) ===== */
+
+    /* Linhas 01–03 em grade de 3 colunas (bolinha + rótulo | texto | seta) */
+    #mon .case-row,
+    #rbs .case-row,
+    #nars .case-row {
+      display: grid;
+      grid-template-columns: 205px 1fr 20px;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(17, 16, 14, 0.22);
+      align-items: start;
+    }
+
+    #rbs .case-row {
+      grid-template-columns: 165px 1fr 20px;
+    }
+
+    #mon .case-row-label,
+    #rbs .case-row-label,
+    #nars .case-row-label,
+    #mon .ops-head-title,
+    #nars .ops-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--cherry);
+    }
+
+    #mon .case-row p,
+    #rbs .case-row p,
+    #nars .case-row p {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.52;
+      color: var(--ink);
+      margin: 0;
+      padding-top: 2px;
+      max-width: 54ch;
+    }
+
+    #mon .case-row-arrow,
+    #rbs .case-row-arrow,
+    #nars .case-row-arrow {
+      display: block;
+      grid-column: 3;
+      justify-self: end;
+      text-align: right;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 28px;
+      color: var(--ink);
+    }
+
+    /* Bolinhas numeradas: cor de fundo de cada case + borda escura */
+    #mon .case-row-num,
+    #rbs .case-row-num,
+    #nars .case-row-num,
+    #rbs .ops-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    #mon .case-row-num {
+      background: var(--mon-pastel);
+    }
+
+    #rbs .case-row-num,
+    #rbs .ops-num {
+      background: var(--blue-page);
+    }
+
+    #nars .case-row-num {
+      background: var(--nars-pastel);
+    }
+
+    /* Quadros amarelos (.ops-sheet) e molduras de mídia */
     .ops-sheet {
       background: var(--paper);
-      border: 1px solid var(--ink);
-      box-shadow: 10px 10px 0 var(--ink);
-      padding: 32px 28px;
+      border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 20px 22px;
+    }
+
+    #mon .ops-sheet,
+    #nars .ops-sheet {
+      margin-top: 22px;
+    }
+
+    #mon .frame,
+    #nars .frame {
+      border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .ops-sheet-compact .decision-wrap {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
     }
 
     .ops-sheet-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--line-light);
     }
 
-    .ops-pipeline {
-      display: flex;
-      flex-direction: column;
+    .ops-sheet-head > span:first-child,
+    .decision-wrap .decision-label {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--cherry);
     }
 
-    .ops-step {
+    /* Trilha vertical do Esquema de operação (RBS) */
+    #rbs .ops-pipeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 6px 0 18px;
+    }
+
+    #rbs .ops-step {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 0;
-      border-bottom: 1px dashed rgba(17, 16, 14, 0.25);
+      gap: 12px;
+      padding: 12px 0 12px 2px;
+      border-bottom: 1px dashed rgba(17, 16, 14, 0.18);
     }
 
-    .ops-step:last-of-type {
+    #rbs .ops-step:last-child {
       border-bottom: 1px solid var(--line-light);
     }
 
-    .ops-step-left {
-      display: flex;
+    #rbs .ops-step::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(17, 16, 14, 0.35);
+    }
+
+    #rbs .ops-step:first-child::before {
+      top: 50%;
+    }
+
+    #rbs .ops-step:last-child::before {
+      bottom: 50%;
+    }
+
+    #rbs .ops-step-left {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
       align-items: center;
       gap: 14px;
     }
 
-    .ops-num {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 400;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+    #rbs .ops-node {
+      display: block;
+      width: 9px;
+      height: 9px;
       border: 1px solid var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: var(--blue-page);
+      transform: rotate(45deg);
       flex-shrink: 0;
     }
 
-    .ops-name {
-      font-weight: 500;
-      font-size: 0.96rem;
+    #rbs .ops-step:last-child .ops-node {
+      background: var(--cherry);
+      border-color: var(--cherry);
     }
 
-    .ops-arrow {
+    #rbs .ops-name {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--cherry);
+    }
+
+    #rbs .ops-arrow {
       font-family: var(--font-body);
-      font-size: 0.85rem;
-      color: var(--ink-soft);
+      font-size: 0.9rem;
+      color: var(--ink);
+      flex-shrink: 0;
     }
 
+    /* Abas interativas dentro dos quadros amarelos */
     .decision-wrap {
       margin-top: 22px;
     }
@@ -915,12 +963,17 @@
     .decision-label {
       display: block;
       margin-bottom: 10px;
-      color: var(--ink-soft);
     }
 
     .decision-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ops-sheet .decision-tabs-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
@@ -935,22 +988,30 @@
       transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.14s ease;
     }
 
-    .decision-btn.is-active[data-mode="manter"] {
+    .decision-btn.is-active {
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-1px, -1px);
+    }
+
+    #mon .decision-btn.is-active {
+      background: var(--mon-pastel);
+    }
+
+    #rbs .decision-btn.is-active[data-mode="manter"] {
       background: var(--blue-page);
-      box-shadow: 3px 3px 0 var(--ink);
-      transform: translate(-1px, -1px);
     }
 
-    .decision-btn.is-active[data-mode="mudar"] {
+    #rbs .decision-btn.is-active[data-mode="mudar"] {
       background: var(--rbs-blue-mid);
-      box-shadow: 3px 3px 0 var(--ink);
-      transform: translate(-1px, -1px);
     }
 
-    .decision-btn.is-active[data-mode="retirar"] {
+    #rbs .decision-btn.is-active[data-mode="retirar"] {
       background: var(--rbs-blue-light);
-      box-shadow: 3px 3px 0 var(--ink);
-      transform: translate(-1px, -1px);
+    }
+
+    #nars .decision-btn.is-active {
+      background: var(--nars-pastel);
     }
 
     .decision-status {
@@ -989,42 +1050,6 @@
       color: var(--cherry);
       display: block;
       margin-bottom: 4px;
-    }
-
-    /* 5. CASE NARS (#FFBAE1) */
-    .case-nars {
-      background: var(--nars-pastel);
-      color: var(--ink);
-      padding: 96px 0;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .case-nars .eyebrow,
-    .case-nars .case-row-label {
-      color: var(--cherry);
-    }
-
-    .case-nars .case-rows,
-    .case-nars .case-row {
-      border-color: rgba(17, 16, 14, 0.24);
-    }
-
-    .case-nars-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.82fr);
-      gap: 56px;
-      align-items: center;
-    }
-
-    .nars-media-wrap {
-      max-width: 390px;
-      width: 100%;
-      justify-self: end;
-    }
-
-    .nars-frame {
-      aspect-ratio: 4 / 5;
-      box-shadow: 10px 10px 0 var(--ink);
     }
 
     /* 6. REPERTÓRIO VISUAL */
@@ -1328,6 +1353,21 @@
       }
     }
 
+    @media (max-width: 760px) {
+      #mon .case-row,
+      #rbs .case-row,
+      #nars .case-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      #mon .case-row-arrow,
+      #rbs .case-row-arrow,
+      #nars .case-row-arrow {
+        display: none;
+      }
+    }
+
     @media (max-width: 640px) {
       .container {
         padding: 0 20px;
@@ -1357,12 +1397,6 @@
         grid-template-columns: 1fr;
       }
 
-      .case-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 18px 0;
-      }
-
       .rep-grid,
       .rep-grid[data-active="autorais"],
       .rep-grid[data-active="publicidade"] {
@@ -1387,13 +1421,13 @@
       }
 
       .ops-sheet {
-        padding: 24px 20px;
-        box-shadow: 6px 6px 0 var(--ink);
+        padding: 22px 18px;
       }
+    }
 
-      .mon-frame,
-      .nars-frame {
-        box-shadow: 7px 7px 0 var(--ink);
+    @media (max-width: 520px) {
+      .ops-sheet .decision-tabs-4 {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -1410,403 +1444,8 @@
         scroll-behavior: auto;
       }
     }
-        /* ===== UNIFICAÇÃO VISUAL DOS 3 CASES (MON, RBS, NARS) ===== */
-
-    /* 1. Ritmo e grade das linhas (01 · Desafio / 02 · Execução) */
-    #mon .case-row,
-    #rbs .case-row,
-    #nars .case-row {
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 20px;
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(25, 25, 25, 0.14);
-      align-items: start;
-    }
-
-    #mon .case-row-label,
-    #rbs .case-row-label,
-    #nars .case-row-label {
-      font-family: var(--font-mono);
-      color: var(--cherry);
-      font-size: 1.05rem;
-      line-height: 1.25;
-    }
-
-    #mon .case-row p,
-    #rbs .case-row p,
-    #nars .case-row p {
-      font-family: var(--font-body);
-      font-size: 0.98rem;
-      line-height: 1.5;
-      margin: 0;
-      max-width: 54ch;
-    }
-
-    /* 2. Acabamento idêntico nos 3 quadros amarelos */
-    #mon .ops-sheet,
-    #rbs .ops-sheet,
-    #nars .ops-sheet {
-      border: 1.5px solid #191919;
-      box-shadow: 6px 6px 0 #191919;
-      padding: 20px 22px;
-      margin-top: 22px;
-    }
-
-    /* Cabeçalhos internos em cherry nos 3 quadros */
-    #mon .ops-sheet-head span:first-child,
-    #rbs .ops-sheet-head span:first-child,
-    #nars .ops-sheet-head span:first-child,
-    #rbs .decision-label,
-    .ops-sheet .decision-label,
-    .decision-wrap .decision-label {
-      font-family: var(--font-mono);
-      color: var(--cherry) !important;
-      font-size: 1.02rem;
-    }
-
-    /* 3. Bolinhas numeradas + setas compactas */
-    .ops-sheet-compact .ops-pipeline {
-      margin-bottom: 14px;
-    }
-
-    .ops-sheet-compact .ops-step {
-      padding: 6px 0;
-    }
-
-    #mon .ops-num,
-    #rbs .ops-num,
-    #nars .ops-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid #191919;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-
-    #mon .ops-name,
-    #rbs .ops-name,
-    #nars .ops-name {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.94rem;
-    }
-
-    #mon .ops-num { background: #FFD6CC; }
-    #nars .ops-num { background: #FFBAE1; }
-
-    /* 4. Botões ativos das abas na cor de cada case */
-    #mon .decision-btn.is-active,
-    #rbs .decision-btn.is-active,
-    #nars .decision-btn.is-active {
-      border: 1.5px solid #191919;
-      box-shadow: 3px 3px 0 #191919;
-    }
-
-    #mon .decision-btn.is-active { background: #FFD6CC; }
-    #nars .decision-btn.is-active { background: #FFBAE1; }
-
-    /* 5. Borda e sombra dura nas mídias da MON e da NARS */
-    #mon .frame,
-    #nars .frame {
-      border: 1.5px solid #191919;
-      box-shadow: 6px 6px 0 #191919;
-    }
-
-    /* ===== RESTO DO CASE (MON e NARS) COM A LINGUAGEM DA RBS ===== */
-
-#mon .case-row,
-#nars .case-row {
-  display: grid;
-  grid-template-columns: 185px 1fr;
-  gap: 20px;
-  padding: 18px 0;
-  border-bottom: 1.5px solid rgba(25, 25, 25, 0.16);
-  align-items: start;
-}
-
-/* Cabeçalho à esquerda: bolinha + título em negrito */
-#mon .case-row-label,
-#nars .case-row-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.96rem;
-  color: #191919;
-}
-
-/* Bolinha numerada antes do rótulo */
-#mon .case-row-num,
-#nars .case-row-num {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  border: 1.5px solid #191919;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 400;
-  flex-shrink: 0;
-}
-
-#mon .case-row-num { background: #FFD6CC; }
-#nars .case-row-num { background: #FFBAE1; }
-
-/* Texto da direita com um respiro mais firme */
-#mon .case-row p,
-#nars .case-row p {
-  font-family: var(--font-body);
-  font-size: 0.98rem;
-  line-height: 1.52;
-  color: #191919;
-  margin: 0;
-  max-width: 56ch;
-}
-
-    
-    /* ===== AJUSTE FINAL: SETA, FONTE SERIF/CHERRY E BOLINHAS LILÁS ===== */
-
-    /* 1. Força 3 colunas para a seta ficar sempre na direita */
-    #mon .case-row,
-    #nars .case-row {
-      display: grid !important;
-      grid-template-columns: 205px 1fr 20px !important;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1.5px solid rgba(25, 25, 25, 0.16);
-      align-items: start;
-    }
-
-    #mon .case-row-arrow,
-    #nars .case-row-arrow {
-      display: block;
-      justify-self: end;
-      text-align: right;
-      font-size: 0.9rem;
-      line-height: 28px;
-      color: #191919;
-    }
-
-    #mon .case-row p,
-    #nars .case-row p {
-      padding-top: 2px;
-    }
-
-    /* 2. Rótulos (Desafio, Execução, Operação) na mesma fonte e cor do 03 */
-    #mon .case-row-label,
-    #nars .case-row-label,
-    #mon .ops-head-title,
-    #nars .ops-head-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono) !important;
-      font-weight: 400 !important;
-      font-style: normal;
-      font-size: 1.05rem;
-      line-height: 1.25;
-      color: var(--cherry) !important;
-    }
-
-    /* 3. Bolinhas 01, 02 e 03 com borda e fundo lilás */
-    #mon .case-row-num,
-    #nars .case-row-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid #191919;
-      background: var(--lilac) !important;
-      color: #191919 !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono) !important;
-      font-size: 0.85rem;
-      font-weight: 400 !important;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    /* 4. Mantém a leitura limpa no celular */
-    @media (max-width: 760px) {
-      #mon .case-row,
-      #nars .case-row {
-        grid-template-columns: 1fr !important;
-        gap: 10px;
-      }
-      #mon .case-row-arrow,
-      #nars .case-row-arrow {
-        display: none;
-      }
-    }
-    /* ===== UNIFICAÇÃO FINAL DOS 3 CASES (MON, RBS, NARS) ===== */
-
-    /* 1. Grade de 3 colunas nas linhas externas (bolinha + rótulo | texto | seta) */
-    #mon .case-row,
-    #rbs .case-row,
-    #nars .case-row {
-      display: grid !important;
-      grid-template-columns: 205px 1fr 20px !important;
-      gap: 16px !important;
-      padding: 16px 0;
-      border-bottom: 1.5px solid rgba(25, 25, 25, 0.16);
-      align-items: start !important;
-    }
-
-    #mon .case-row p,
-    #rbs .case-row p,
-    #nars .case-row p {
-      font-family: var(--font-body);
-      font-size: 0.98rem;
-      line-height: 1.5;
-      margin: 0;
-      padding-top: 2px;
-      max-width: 54ch;
-    }
-
-    #mon .case-row-arrow,
-    #rbs .case-row-arrow,
-    #nars .case-row-arrow {
-      display: block;
-      grid-column: 3;
-      justify-self: end;
-      text-align: right;
-      font-size: 0.9rem;
-      line-height: 28px;
-      color: #191919;
-    }
-
-    /* 2. Rótulos externos, cabeçalhos internos e textos do pipeline da RBS em Instrument Serif + cherry */
-    #mon .case-row-label,
-    #rbs .case-row-label,
-    #nars .case-row-label,
-    #mon .ops-head-title,
-    #nars .ops-head-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono) !important;
-      font-weight: 400 !important;
-      font-style: normal !important;
-      font-size: 1.05rem !important;
-      line-height: 1.25;
-      color: var(--cherry) !important;
-    }
-
-    #rbs .ops-step-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    #rbs .ops-name {
-      font-family: var(--font-mono) !important;
-      font-weight: 400 !important;
-      font-style: normal !important;
-      font-size: 1.05rem !important;
-      line-height: 1.25;
-      color: var(--cherry) !important;
-    }
-
-    /* 3. Bolinhas 01–04 com borda e fundo lilás pastel em todos os cases */
-    #mon .case-row-num,
-    #rbs .case-row-num,
-    #nars .case-row-num,
-    #rbs .ops-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid #191919 !important;
-      background: var(--lilac-pastel, #E0C3FC) !important;
-      color: #191919 !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono) !important;
-      font-size: 0.85rem !important;
-      font-weight: 400 !important;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    /* 4. Acabamento dos quadros amarelos e molduras de mídia */
-    #mon .ops-sheet,
-    #rbs .ops-sheet,
-    #nars .ops-sheet,
-    #mon .frame,
-    #nars .frame {
-      border: 1.5px solid #191919;
-      box-shadow: 6px 6px 0 #191919;
-    }
-
-    #mon .ops-sheet,
-    #rbs .ops-sheet,
-    #nars .ops-sheet {
-      padding: 20px 22px;
-      margin-top: 22px;
-    }
-
-    #mon .ops-sheet-head,
-    #rbs .ops-sheet-head,
-    #nars .ops-sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    #mon .ops-sheet-head > span:first-child,
-    #rbs .ops-sheet-head > span:first-child,
-    #nars .ops-sheet-head > span:first-child,
-    #rbs .decision-label,
-    .ops-sheet .decision-label,
-    .decision-wrap .decision-label {
-      font-family: var(--font-mono) !important;
-      font-weight: 400 !important;
-      color: var(--cherry) !important;
-      font-size: 1.05rem;
-    }
-
-    /* 5. Botões ativos das abas mantendo a cor de cada case */
-    #mon .decision-btn.is-active,
-    #rbs .decision-btn.is-active,
-    #nars .decision-btn.is-active {
-      border: 1.5px solid #191919;
-      box-shadow: 3px 3px 0 #191919;
-    }
-
-    #mon .decision-btn.is-active { background: #FFB8B8; }
-    #rbs .decision-btn.is-active { background: #C2DFFF; }
-    #nars .decision-btn.is-active { background: #FFBAE1; }
-
-    /* 6. Leitura limpa no celular */
-    @media (max-width: 760px) {
-      #mon .case-row,
-      #rbs .case-row,
-      #nars .case-row {
-        grid-template-columns: 1fr !important;
-        gap: 10px !important;
-      }
-
-      #mon .case-row-arrow,
-      #rbs .case-row-arrow,
-      #nars .case-row-arrow {
-        display: none !important;
-      }
-    }
-
-
   </style>
+
 </head>
 <body>
 
