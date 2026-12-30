@@ -748,10 +748,11 @@
       border-bottom: 1px solid rgba(17, 16, 14, 0.22);
       align-items: start;
     }
+   
+#rbs .case-row {
+  grid-template-columns: 165px 1fr;
+}
 
-    #rbs .case-row {
-      grid-template-columns: 165px 1fr 20px;
-    }
 
     #mon .case-row-label,
     #rbs .case-row-label,
@@ -1444,6 +1445,73 @@
         scroll-behavior: auto;
       }
     }
+       /* ===== PASSO A PASSO DA RBS: SEM CHERRY, SEM BOLINHAS E SEM NÚMEROS ===== */
+    #rbs .ops-pipeline {
+      display: flex;
+      flex-direction: column;
+      margin: 4px 0 18px;
+    }
+
+    #rbs .ops-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(17, 16, 14, 0.18);
+    }
+
+    #rbs .ops-step::before {
+      content: none;
+    }
+
+    #rbs .ops-step:last-child {
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    #rbs .ops-step-left {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    #rbs .ops-num,
+    #rbs .ops-node {
+      display: none;
+    }
+
+    #rbs .ops-name {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    #rbs .ops-arrow {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    /* Mantém 2 colunas e sem setas nas linhas com bolinha (Desafio / Meu papel / Dados) */
+    #rbs .case-row {
+      grid-template-columns: 165px 1fr;
+    }
+
+    #rbs .case-row-arrow {
+      display: none;
+    }
+
+    @media (max-width: 760px) {
+      #rbs .case-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 
 </head>
@@ -1660,7 +1728,7 @@
     </div>
   </section>
 
-  <!-- 4. CASE GRUPO RBS (#C2DFFF) -->
+   <!-- 4. CASE GRUPO RBS (#C2DFFF) -->
   <section id="rbs" class="case-rbs">
     <div class="container">
       <div class="section-band-head reveal">
@@ -1671,35 +1739,31 @@
       <div class="case-rbs-grid">
         <div class="ops-sheet reveal">
           <div class="ops-sheet-head">
-            <span class="mono" style="color: var(--cherry);">Esquema de operação</span>
-            <span class="mono" style="color: var(--ink-soft);">01 → 04</span>
+            <span class="mono">Esquema de operação</span>
+            <span class="mono" style="color: var(--ink-soft);">Ponta a ponta</span>
           </div>
 
           <div class="ops-pipeline">
             <div class="ops-step">
               <div class="ops-step-left">
-                <span class="ops-num">01</span>
                 <span class="ops-name">Briefing &amp; PI</span>
               </div>
               <span class="ops-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="ops-step">
               <div class="ops-step-left">
-                <span class="ops-num">02</span>
                 <span class="ops-name">Alinhamento entre times</span>
               </div>
               <span class="ops-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="ops-step">
               <div class="ops-step-left">
-                <span class="ops-num">03</span>
                 <span class="ops-name">Entregas &amp; QA</span>
               </div>
               <span class="ops-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="ops-step">
               <div class="ops-step-left">
-                <span class="ops-num">04</span>
                 <span class="ops-name">Relatório no Looker Studio</span>
               </div>
               <span class="ops-arrow" aria-hidden="true">●</span>
@@ -1707,7 +1771,7 @@
           </div>
 
           <div class="decision-wrap">
-            <span class="mono decision-label" style="color: var(--cherry) !important;">Leitura de dados · Decisão</span>
+            <span class="mono decision-label">Leitura de dados · Decisão</span>
             <div class="decision-tabs" role="tablist" aria-label="Decisões baseadas em dados">
               <button class="decision-btn is-active" data-mode="manter" type="button">Manter</button>
               <button class="decision-btn" data-mode="mudar" type="button">Mudar</button>
@@ -1734,7 +1798,6 @@
                 <span>Desafio</span>
               </div>
               <p>Conectar anunciantes e contas estratégicas (key accounts) às propriedades de entretenimento do grupo (Rede Atlântida, Pretinho Básico e Bola nas Costas) em grandes eventos como Planeta Atlântida 2026 e Expointer 2025.</p>
-              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="case-row">
               <div class="case-row-label">
@@ -1742,7 +1805,6 @@
                 <span>Meu papel</span>
               </div>
               <p>Traduzir briefings entre comercial, agências e time de criação, gerir Pedidos de Inserção (PIs) e fazer controle de qualidade (QA) das entregas ponta a ponta.</p>
-              <span class="case-row-arrow" aria-hidden="true">↘</span>
             </div>
             <div class="case-row">
               <div class="case-row-label">
@@ -1750,13 +1812,13 @@
                 <span>Dados</span>
               </div>
               <p>Relatórios de KPIs e pós-venda no Looker Studio (com apoio de IA) para decidir o que manter, mudar ou retirar.</p>
-              <span class="case-row-arrow" aria-hidden="true">●</span>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
 
   <!-- 5. CASE NARS (#FFBAE1) -->
   <section id="nars" class="case-nars">
