@@ -1587,6 +1587,134 @@ header {
     scroll-behavior: auto;
   }
 }
+   /* ===== AJUSTE ÓPTICO DA INSTRUMENT SERIF (--font-mono) ===== */
+
+/* Navegação, topo e botões */
+.brand-mark {
+  font-size: 1.2rem;
+}
+
+.desktop-nav a {
+  font-size: 1.14rem;
+}
+
+.menu-btn,
+.drawer-close,
+.drawer-links a span {
+  font-size: 1.1rem;
+}
+
+.mono {
+  font-size: 1.12rem;
+}
+
+.eyebrow {
+  font-size: 1.16rem;
+}
+
+.btn {
+  font-size: 1.15rem;
+  padding: 10px 24px;
+}
+
+.marquee-group {
+  font-size: 1.24rem;
+}
+
+/* Sobre, legendas, pills e molduras */
+.about-cell .mono {
+  font-size: 1.22rem;
+}
+
+.frame::after {
+  font-size: 1.12rem;
+}
+
+.frame-meta {
+  font-size: 1.04rem;
+}
+
+.pill {
+  font-size: 1.06rem;
+}
+
+/* Rótulos dos cases ("Desafio", "Execução", "Esquema de operação"...) */
+#mon .case-row-label,
+#rbs .case-row-label,
+#nars .case-row-label,
+#mon .ops-head-title,
+#nars .ops-head-title,
+.ops-sheet-head > span:first-child,
+.decision-wrap .decision-label,
+#rbs .ops-name {
+  font-size: 1.24rem;
+}
+
+#mon .case-row-num,
+#rbs .case-row-num,
+#nars .case-row-num {
+  width: 30px;
+  height: 30px;
+  font-size: 0.98rem;
+}
+
+#mon .case-row-arrow,
+#nars .case-row-arrow {
+  line-height: 30px;
+}
+
+/* Folga horizontal nos rótulos apenas no desktop */
+@media (min-width: 761px) {
+  #mon .case-row,
+  #nars .case-row {
+    grid-template-columns: 225px 1fr 20px;
+  }
+
+  #rbs .case-row {
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+/* Abas, destaques e rodapés dos quadros */
+.decision-btn,
+.filter-btn {
+  font-size: 1.12rem;
+}
+
+.decision-status strong {
+  font-size: 1.15rem;
+}
+
+.ops-footnote strong {
+  font-size: 1.1rem;
+}
+
+/* Repertório visual */
+.rep-card h3 {
+  font-size: 1.42rem;
+}
+
+.rep-role {
+  font-size: 1.12rem;
+}
+
+.rep-open-link {
+  font-size: 1.1rem;
+}
+
+/* Contato e rodapé */
+.contact-key {
+  font-size: 1.16rem;
+}
+
+.contact-action {
+  font-size: 1.1rem;
+}
+
+.back-top {
+  font-size: 1.12rem;
+}
+
   </style>
 
 </head>
