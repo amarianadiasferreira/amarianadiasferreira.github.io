@@ -1738,6 +1738,24 @@ header {
   font-size: clamp(1.14rem, 1.35vw, 1.28rem); /* ~18px no celular até ~20,5px no desktop */
 }
 
+/* 1. Coloca "• Contato" em cima de "Vamos conversar?", alinhado à esquerda */
+.contact .eyebrow {
+  display: flex;
+  width: fit-content;
+}
+
+/* 2. Alinha "Ver XX frames →" na mesma linha nos 3 cards do Repertório */
+.rep-open-link {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* 3. (Opcional) Deixa as setas ↘ proporcionais aos rótulos maiores */
+#mon .case-row-arrow,
+#nars .case-row-arrow,
+#rbs .ops-step:not(:last-child) .ops-arrow {
+  font-size: 1.15rem;
+}
 
   </style>
 
