@@ -1635,32 +1635,112 @@
     min-width: 0;
     width: 100%;
   }
-}
 
-  /* 2. NARS: moldura na largura do card acima e proporção da foto */
+  /* 2. NARS: wrapper + moldura na largura do card acima e proporção da foto */
+  div:has(> .frame img[src="case-nars.jpg"]):not(.container),
   figure:has(img[src="case-nars.jpg"]),
-  div:has(> img[src="case-nars.jpg"]) {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
+  .frame:has(img[src="case-nars.jpg"]),
+  div:has(> img[src="case-nars.jpg"]):not(.container) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-self: stretch !important;
     box-sizing: border-box;
+  }
+
+  .frame:has(img[src="case-nars.jpg"]) {
+    height: auto !important;
+    max-height: none !important;
   }
 
   img[src="case-nars.jpg"] {
     display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: none;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center 45%;
   }
+
+  /* 3. Capa (hero): título à esquerda + foto pequena na altura do título */
+  #topo .hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) clamp(100px, 29vw, 128px);
+    column-gap: 16px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  #topo .hero-grid > div:first-child {
+    display: contents;
+  }
+
+  #topo .hero-grid .script-title {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(2.4rem, 11.2vw, 3.4rem);
+    line-height: 0.94;
+    margin: 0;
+  }
+
+  #topo .hero-photo-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-right: 6px; /* folga para a moldura deslocada não passar da linha */
+    justify-self: end;
+    align-self: center;
+    box-sizing: border-box;
+  }
+
+  #topo .hero-photo-wrap .frame-meta {
+    display: none;
+  }
+
+  #topo .hero-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #topo .hero-frame img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  #topo .hero-rule {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin: 18px 0 14px;
+  }
+
+  #topo .hero-sub {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0 0 20px;
+  }
+
+  #topo .hero-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
 }
 
-
   </style>
+
 
 </head>
 <body>
