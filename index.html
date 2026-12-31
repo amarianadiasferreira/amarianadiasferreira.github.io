@@ -1752,10 +1752,20 @@
   background: var(--lilac-pastel) !important;
 }
 
-  </style>
+     #topo .hero-break {
+    display: none;
+  }
+
+  #topo .hero-sub {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
 
 
   </style>
+
 
 
 </head>
@@ -1816,7 +1826,10 @@
         <div>
           <h1 class="script-title script-pinyon">Mariana<br>Dias<br>Ferreira</h1>
           <div class="hero-rule"></div>
-          <p class="hero-sub">Operações, gestão de projetos (PMO) e governança<br>para marketing, mídia e cultura.</p>
+          <p class="hero-sub">
+  Operações e gestão de projetos<br class="hero-break">
+  para <span class="hero-sub-accent">marketing, mídia e cultura</span>
+</p>
           <div class="hero-actions">
             <a href="#mon" class="btn btn-primary">Ver cases ↓</a>
             <a href="#contato" class="btn btn-ghost">Contato ↗</a>
