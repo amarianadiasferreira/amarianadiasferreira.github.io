@@ -1622,6 +1622,42 @@
       background: var(--nars-pastel);
     }
 
+/* ===== AJUSTES MOBILE (980px) ===== */
+@media (max-width: 980px) {
+  /* 1. Grupo RBS: texto e 01–03 primeiro, quadro amarelo abaixo de 03 Dados */
+  #rbs .case-rbs-grid {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  #rbs .case-rbs-grid > * {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+  /* 2. NARS: moldura na largura do card acima e proporção da foto */
+  figure:has(img[src="case-nars.jpg"]),
+  div:has(> img[src="case-nars.jpg"]) {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  img[src="case-nars.jpg"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+}
 
 
   </style>
@@ -1662,8 +1698,8 @@
     <div class="drawer-links">
       <a href="#sobre">Sobre <span>01</span></a>
       <a href="#mon">Case MON <span>02</span></a>
-      <a href="#rbs">Grupo RBS <span>03</span></a>
-      <a href="#nars">Case Nars <span>04</span></a>
+      <a href="#rbs">Case Grupo RBS <span>03</span></a>
+      <a href="#nars">Case NARS <span>04</span></a>
       <a href="#repertorio">Repertório <span>05</span></a>
       <a href="#contato">Contato <span>06</span></a>
     </div>
