@@ -1756,6 +1756,14 @@ header {
 #rbs .ops-step:not(:last-child) .ops-arrow {
   font-size: 1.15rem;
 }
+/* Linha horizontal fina de topo na seção Contato (fundo escuro) */
+.dark .section-band-head {
+  border-bottom-color: var(--line-dark);
+}
+
+.contact h2 {
+  margin: 0 0 48px;
+}
 
   </style>
 
@@ -2340,11 +2348,15 @@ header {
     </div>
   </section>
 
-  <!-- 7. CONTATO -->
+   <!-- 7. CONTATO -->
   <section id="contato" class="contact dark">
     <div class="container">
-      <span class="eyebrow">Contato</span>
+           <div class="section-band-head reveal">
+        <span class="eyebrow">Contato</span>
+        <span class="mono" style="color: var(--void-muted);">Links &amp; disponibilidade</span>
+      </div>
       <h2 class="script-title">Vamos conversar?</h2>
+
 
       <div class="contact-list reveal">
         <div class="contact-row">
